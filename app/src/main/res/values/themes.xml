@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+       Tema de arranque: importa que la ventana ya tenga el fondo del tema
+       antes de que Compose pinte nada, o se ve un destello al abrir la app.
+       Desde la 2.14.0 el tema por defecto sigue al sistema, asi que el fondo
+       de arranque tambien (@color/arranque: claro aqui, oscuro en
+       values-night); si la persona fuerza el otro tema, MainActivity lo
+       cambia en onCreate.
+    -->
+    <!--
+       Barras transparentes desde el tema, no desde codigo. Lo que Play
+       Console marcaba como APIs obsoletas de borde a borde (§4.35) eran las
+       llamadas Window.setStatusBarColor/setNavigationBarColor que hacia
+       androidx.activity; el dex sigue sin ellas (se comprueba en §9). Estos
+       atributos son del tema: en API 33/34 hacen que debajo de las barras se
+       vea el fondo de la app —que desde la 1.11.2 puede ser claro, y ahi el
+       negro por defecto de Theme.Material ya no era imperceptible—, y en 35+
+       el sistema dibuja de borde a borde y los ignora. El borde a borde y el
+       color de los iconos los pone MainActivity.bordeABorde()/aplicarBarras().
+    -->
+    <style name="Theme.PrivChat" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/arranque</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:enforceStatusBarContrast">false</item>
+        <item name="android:enforceNavigationBarContrast">false</item>
+    </style>
+</resources>

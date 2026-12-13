@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Reglas de backup / transferencia para API 31+.
+
+   No se copia nada. La app va con android:allowBackup="false"; esto es el
+   cinturon por si alguien lo cambia sin pensar en lo de abajo.
+
+   No se pierde nada por no copiar: todo lo que la app guarda esta sellado con
+   una clave del Keystore que no sale del dispositivo, asi que restaurado en
+   otro telefono seria basura indescifrable. Lo que si se evita es el
+   metadato. Sobre todo `tor_state/state/guards.json`, que **no esta cifrado**
+   y lleva los repetidores guard concretos, con su IP, por los que este
+   usuario entra a la red Tor. Saber los guards de alguien es justo lo que
+   hace falta para el ataque de correlacion que el diseno asume como riesgo
+   residual (S1.3): no tiene ningun sentido mandarlo a la nube.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <exclude domain="root" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <exclude domain="root" path="." />
+    </device-transfer>
+</data-extraction-rules>

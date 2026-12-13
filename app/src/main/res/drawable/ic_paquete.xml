@@ -1,0 +1,11 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp" android:height="24dp"
+    android:viewportWidth="24" android:viewportHeight="24">
+    <!-- Una caja cerrada: el paquete que alguien lleva a mano (docs/guia-iconos.md). -->
+    <path android:pathData="M3.5,8 L12,3.5 L20.5,8 L20.5,16 L12,20.5 L3.5,16 Z"
+        android:strokeColor="@android:color/white" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+    <path android:pathData="M3.5,8 L12,12.5 L20.5,8 M12,12.5 L12,20.5 M7.75,5.75 L16.25,10.25"
+        android:strokeColor="@android:color/white" android:strokeWidth="1.8"
+        android:strokeLineCap="round" android:strokeLineJoin="round" />
+</vector>

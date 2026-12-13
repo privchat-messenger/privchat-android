@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Solo se comparte la carpeta de adjuntos ya descifrados, nunca filesDir
+   entero: ahí viven la identidad sellada y las prekeys.
+-->
+<paths>
+    <files-path
+        name="attachments"
+        path="attachments/" />
+    <!-- Copias en claro y temporales, solo mientras otra app abre un adjunto. -->
+    <cache-path
+        name="abiertos"
+        path="abiertos/" />
+    <!-- Paquetes de «Transportar mensajes» para compartir por otra app: van
+         cifrados para un solo contacto y no dicen de qué app son; se borran
+         al abrir la pantalla del paquete otra vez. -->
+    <cache-path
+        name="paquetes"
+        path="paquetes/" />
+</paths>

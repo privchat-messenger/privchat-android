@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Capa monocroma del icono del disfraz (iconos temáticos de Android 13+): el
+    sistema la tiñe con un solo color, así que todo va en trazo y se lee por
+    la forma, no por el color.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.4" android:strokeLineJoin="round"
+        android:pathData="M41,31 h26 a5,5 0 0 1 5,5 v36 a5,5 0 0 1 -5,5 h-26 a5,5 0 0 1 -5,-5 v-36 a5,5 0 0 1 5,-5 z" />
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M42.5,36 h23 a1.5,1.5 0 0 1 1.5,1.5 v7 a1.5,1.5 0 0 1 -1.5,1.5 h-23 a1.5,1.5 0 0 1 -1.5,-1.5 v-7 a1.5,1.5 0 0 1 1.5,-1.5 z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2" android:strokeLineCap="round"
+        android:pathData="M47,52.5 v5 M44.5,55 h5 M58.5,55 h5 M45.2,66.2 l3.6,3.6 M48.8,66.2 l-3.6,3.6 M58.5,66.6 h5 M58.5,69.4 h5" />
+</vector>

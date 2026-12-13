@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Bienvenida de la lista vacía (2.22.1): la mancha de fondo, teñida con primaryContainer. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="144dp" android:height="120dp"
+    android:viewportWidth="144" android:viewportHeight="120">
+    <path android:fillColor="@android:color/white"
+        android:pathData="M72,8 C104,8 132,26 134,58 C136,92 108,112 74,112 C38,112 10,96 10,62 C10,28 40,8 72,8 Z" />
+</vector>

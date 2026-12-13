@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?><!--
+   Reglas de backup para dispositivos < API 31. Ver data_extraction_rules.xml:
+   no se copia nada, y el motivo de peso es `tor_state/state/guards.json`, que
+   no esta cifrado y dice por que repetidores de Tor entra este usuario.
+-->
+<full-backup-content>
+    <exclude domain="root" path="." />
+</full-backup-content>

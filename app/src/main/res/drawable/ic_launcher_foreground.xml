@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Burbuja de mensaje con un ojo de cerradura recortado.
+
+    El recorte es un agujero de verdad, no una forma oscura encima: la burbuja
+    y la cerradura van en un unico `path` con `fillType="evenOdd"`, asi que por
+    el hueco se ve la capa de fondo. Eso importa para la version monocroma
+    (Android 13 la tinta con el color del tema y una cerradura pintada de otro
+    color se perderia) y para que el icono siga leyendose sobre cualquier
+    mascara del lanzador.
+
+    Geometria: el lienzo son 108x108, pero el lanzador solo garantiza los 66
+    centrales — el resto se lo puede comer la mascara, que en algunos lanzadores
+    es un circulo. Por eso la burbuja ocupa de 30 a 78 y no llega a las esquinas:
+    con las esquinas redondeadas de radio 12, el punto mas alejado del centro
+    queda a ~30, dentro de los 33 seguros. La cola baja hasta 78, a 27.8 del
+    centro, tambien dentro.
+
+    Las dos subrutas no se solapan: con `evenOdd` un solape se rellenaria en vez
+    de vaciarse. La cerradura es una sola subruta continua (arco mayor + vastago)
+    justo por eso.
+-->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#FF5EE3A1"
+        android:fillType="evenOdd"
+        android:pathData="M42,28 H66 A12,12 0 0 1 78,40 V54 A12,12 0 0 1 66,66 H52 L40,78 L42,66 A12,12 0 0 1 30,54 V40 A12,12 0 0 1 42,28 Z M50.5,51.06 A7,7 0 1 1 57.5,51.06 L59,58 L49,58 Z" />
+</vector>
