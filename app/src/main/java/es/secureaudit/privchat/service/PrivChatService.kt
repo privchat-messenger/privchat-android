@@ -457,7 +457,7 @@ class PrivChatService : Service() {
     override fun onDestroy() {
         vivo = false
         instancia = null
-        // Si la parada no la pidio el usuario, esto es una caida: se anota y
+        // Si nadie pidio la parada, esto es una caida: se anota y
         // se deja pedido el arranque. WorkManager guarda la peticion en su
         // base, asi que sobrevive a que el proceso muera acto seguido.
         if (!paradaPedida) {

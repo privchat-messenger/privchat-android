@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Solo se fusiona en builds debug. Registra el receptor que puebla la
+  conversacion de ejemplo para las capturas de la web. No viaja en release.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <application>
+        <receiver
+            android:name=".debug.DemoReceiver"
+            android:exported="true" />
+    </application>
+</manifest>

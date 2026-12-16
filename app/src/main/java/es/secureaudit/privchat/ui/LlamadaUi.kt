@@ -174,8 +174,7 @@ internal val FondoLlamada = Brush.verticalGradient(
 internal val RojoColgar = Color(0xFFE53935)
 
 /**
- * La llamada 1:1 recogida para escribir en su chat (01-12-2026; el usuario: «en las llamadas y videollamadas 1:1 no
- * tengo chat y es necesario por si acaso»). Sin mensajes ni cable nuevos: la conversación de siempre, debajo de una
+ * La llamada 1:1 recogida para escribir en su chat (01-12-2026). Sin mensajes ni cable nuevos: la conversación de siempre, debajo de una
  * barra como la de la sala; al volver, la llamada sigue como estaba.
  */
 internal object VistaLlamada {

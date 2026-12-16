@@ -296,7 +296,7 @@ fun GrupoChatScreen(
     var reenviando by remember { mutableStateOf<List<MessageUi>?>(null) }
     var menuAbierto by remember { mutableStateOf(false) }
     var eligiendoFondo by remember { mutableStateOf(false) }
-    // «Lugar» (decision del usuario del 25-10-2026): un lugar es un texto, asi
+    // «Lugar» (decision propia del 25-10-2026): un lugar es un texto, asi
     // que mandarlo desde un grupo no reabre la v1 de «solo texto». El mismo
     // selector que el 1:1 (docs/diseno-lugar-en-mapa.md §6).
     var eligiendoLugar by remember { mutableStateOf(false) }

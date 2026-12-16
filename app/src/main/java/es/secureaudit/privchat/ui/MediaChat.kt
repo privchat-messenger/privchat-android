@@ -463,7 +463,7 @@ class ReproductorVoz {
      * Que hacer cuando una nota acaba. La conversacion lo usa para encadenar
      * notas consecutivas —la siguiente suena sola si el mensaje de despues
      * tambien es audio; cualquier otro mensaje en medio corta— y la galeria
-     * para recorrer su lista de notas. Desde el 05-09-2026.
+     * para recorrer su lista de notas. 05-09-2026.
      * Recibe el id de la que acabo.
      */
     var alTerminar: ((String) -> Unit)? = null

@@ -46,7 +46,7 @@ import es.secureaudit.privchat.chat.Preferences
 /**
  * Lo que la pauta 1.2 de la App Store pide a una app donde la gente publica
  * (rechazos de macOS del 20-09 y del 02-10-2026), llevado tambien a Android
- * por decision del usuario («camino 1 para todas las plataformas»): las
+ * por decision propia: las
  * condiciones de uso que hay que aceptar antes de entrar, «Denunciar» en los
  * menus y el contacto dentro de la app.
  *

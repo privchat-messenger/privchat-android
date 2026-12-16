@@ -606,7 +606,7 @@ fun CanalScreen(
                         // boton de texto, y con dos a la izquierda mas
                         // «Publicar» a la derecha el campo se quedaba en nada.
                         // Con la letra grande del sistema el placeholder salia
-                        // partido en tres lineas. Lo vio el usuario en su
+                        // partido en tres lineas. Se vio en un
                         // telefono; en el emulador, con letra normal, colaba.
                         //
                         // TalkBack: el emoji del boton se sustituye por una

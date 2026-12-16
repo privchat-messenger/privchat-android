@@ -104,7 +104,7 @@ private fun ColorScheme.conAcento(a: Acento, oscuro: Boolean): ColorScheme = cop
 
 /**
  * El color de lo que **significa** algo (O4): verificado en persona,
- * entregado, conectado, cifrado. Desde el 14-11 (el usuario, viéndolo en las
+ * entregado, conectado, cifrado. Desde el 14-11 (viéndolo en las
  * cinco plataformas) sigue el color de la app; se mantiene aparte para poder
  * separarlo otra vez sin volver a clasificar los 55 sitios.
  */
@@ -164,7 +164,7 @@ fun PrivChatTheme(
     val conLetra = if (apariencia.letra == 100) sistema else Density(sistema.density, sistema.fontScale * apariencia.escalaLetra)
     CompositionLocalProvider(
         LocalApariencia provides apariencia,
-        // Decisión del usuario (14-11, viéndolo): verificado, entregado y conectado
+        // Desde el 14-11: verificado, entregado y conectado
         // también llevan el color de la app.
         LocalVerificado provides Color(apariencia.acento.color(oscuro)),
         LocalVerificadoContenedor provides (Color(apariencia.acento.contenedor(oscuro)) to Color(apariencia.acento.sobreContenedor(oscuro))),

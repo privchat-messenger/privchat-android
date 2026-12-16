@@ -1869,8 +1869,7 @@ internal fun soltarFijadaAlCompartir(vista: VistaSalaAndroid, antes: Set<String>
 internal enum class VistaSalaAndroid { AUTOMATICA, MOSAICO, HABLA }
 
 /**
- * Páginas del mosaico (01-12-2026, el usuario: «si son muchos, como por ejemplo en los teléfonos, se puede pasar en
- * carrusel»): de 2×2, que se pasan con el dedo; con puntos de página. Todas las personas salen.
+ * Páginas del mosaico (01-12-2026): de 2×2, que se pasan con el dedo; con puntos de página. Todas las personas salen.
  */
 internal const val TESELAS_POR_PAGINA = 4
 

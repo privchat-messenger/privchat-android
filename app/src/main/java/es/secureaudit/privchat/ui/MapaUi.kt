@@ -479,7 +479,7 @@ fun VerLugarPantalla(lugar: Lugar, onDismiss: () -> Unit) {
 }
 
 /**
- * «Abrir en Google Maps» (decisión del usuario del 25-10-2026; Apéndice D del
+ * «Abrir en Google Maps» (decisión propia del 25-10-2026; Apéndice D del
  * diseño): una salida **explícita** de PrivChat, siempre con este aviso y su
  * texto propio —Google verá el lugar, la IP y la cuenta si está abierta—,
  * nunca sola ni al recibir. No hay nada de Google dentro de la app: es un

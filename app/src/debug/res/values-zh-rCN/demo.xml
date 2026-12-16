@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="demo_contact">鲍勃</string>
+    <string name="demo_in_1">你到家了吗？</string>
+    <string name="demo_out_1">到了，刚进门 🌧️</string>
+    <string name="demo_in_2">能把刚才那张照片发我吗？</string>
+    <string name="demo_attach">公园.jpg</string>
+    <string name="demo_out_2">给你</string>
+    <string name="demo_out_3">我明天给你打电话</string>
+    <string name="demo_invite_free">爱丽丝</string>
+    <string name="demo_contact2">小云</string>
+    <string name="demo_grupo_nombre">周末计划</string>
+    <string name="demo_grupo_in_1">我们几点碰面？</string>
+    <string name="demo_grupo_out_1">十点在北门见</string>
+    <string name="demo_grupo_in_2">好的，我带地图 🗺️</string>
+    <string name="demo_canal_nombre">公告</string>
+    <string name="demo_canal_desc">俱乐部动态，由本频道签名发布。</string>
+    <string name="demo_canal_p1">欢迎！这里的内容经过签名，无法被悄悄改写。</string>
+    <string name="demo_canal_p2">周六路线已确认：10:00，北门。</string>
+    <string name="demo_canal_p3">记得带水——天气预报是晴天 ☀️</string>
+    <string name="demo_susc_nombre">天气预警</string>
+    <string name="demo_susc_desc">本地区天气预报，每日两次。</string>
+    <string name="demo_susc_p1">周末预计天气晴朗。</string>
+    <string name="demo_susc_p2">注意：周日下午有大风。</string>
+    <string name="demo_susc_p3">周一将再次降雨。</string>
+    <string name="demo_mi_estado">周末去徒步 🥾</string>
+    <string name="demo_contact3">布鲁诺</string>
+    <string name="demo_bruno_in_1">能把你那份晚饭钱转给我吗？</string>
+    <string name="demo_bruno_in_2">收到！咖啡钱还你 ☕</string>
+    <string name="demo_clara_in_1">能发条语音告诉我怎么走吗？</string>
+    <string name="demo_clara_out_1">这就录给你 🎙️</string>
+    <string name="demo_agenda_atrasada">去图书馆还书</string>
+    <string name="demo_agenda_pastilla">吃药</string>
+    <string name="demo_agenda_dentista">看牙医</string>
+    <string name="demo_agenda_informe">交报告</string>
+    <string name="demo_agenda_cena">和贝尔塔吃晚饭</string>
+    <string name="demo_grande_in_1">能把旅行的所有照片和视频都发给我吗？</string>
+    <string name="demo_grande_zip">旅行照片和视频.zip</string>
+    <string name="demo_grande_in_2">给你整个欧洲的离线地图</string>
+    <string name="demo_grande_mapas">欧洲地图.mbtiles</string>
+</resources>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="demo_contact">Боб</string>
+    <string name="demo_in_1">Ты нормально добрался домой?</string>
+    <string name="demo_out_1">Да, только что зашёл 🌧️</string>
+    <string name="demo_in_2">Скинешь ту фотку, что была раньше?</string>
+    <string name="demo_attach">парк.jpg</string>
+    <string name="demo_out_2">Держи</string>
+    <string name="demo_out_3">Завтра позвоню</string>
+    <string name="demo_invite_free">Алиса</string>
+    <string name="demo_contact2">Клара</string>
+    <string name="demo_grupo_nombre">План на субботу</string>
+    <string name="demo_grupo_in_1">Во сколько встречаемся?</string>
+    <string name="demo_grupo_out_1">В 10 у северного входа</string>
+    <string name="demo_grupo_in_2">Отлично, возьму карту 🗺️</string>
+    <string name="demo_canal_nombre">Объявления</string>
+    <string name="demo_canal_desc">Новости клуба, подписанные этим каналом.</string>
+    <string name="demo_canal_p1">Добро пожаловать! Записи здесь подписаны, и их нельзя незаметно переписать.</string>
+    <string name="demo_canal_p2">Маршрут на субботу подтверждён: 10:00, северный вход.</string>
+    <string name="demo_canal_p3">Возьмите воду — обещают солнце ☀️</string>
+    <string name="demo_susc_nombre">Погодные оповещения</string>
+    <string name="demo_susc_desc">Прогнозы по району, дважды в день.</string>
+    <string name="demo_susc_p1">На выходных ожидается ясная погода.</string>
+    <string name="demo_susc_p2">Внимание: в воскресенье днём сильный ветер.</string>
+    <string name="demo_susc_p3">В понедельник снова дождь.</string>
+    <string name="demo_mi_estado">На выходных в походе 🥾</string>
+    <string name="demo_contact3">Бруно</string>
+    <string name="demo_bruno_in_1">Скинешь свою часть за ужин?</string>
+    <string name="demo_bruno_in_2">Получил! Возвращаю за кофе ☕</string>
+    <string name="demo_clara_in_1">Пришлёшь голосовое с тем, как добраться?</string>
+    <string name="demo_clara_out_1">Сейчас запишу 🎙️</string>
+    <string name="demo_agenda_atrasada">Вернуть книгу в библиотеку</string>
+    <string name="demo_agenda_pastilla">Таблетка</string>
+    <string name="demo_agenda_dentista">Стоматолог</string>
+    <string name="demo_agenda_informe">Сдать отчёт</string>
+    <string name="demo_agenda_cena">Ужин с Бертой</string>
+    <string name="demo_grande_in_1">Скинешь все фото и видео из поездки?</string>
+    <string name="demo_grande_zip">фото-и-видео-из-поездки.zip</string>
+    <string name="demo_grande_in_2">Держи карты всей Европы, чтобы смотреть без сети</string>
+    <string name="demo_grande_mapas">карты-европы.mbtiles</string>
+</resources>

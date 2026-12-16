@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Conversacion de ejemplo para las capturas de la web. Solo en debug. -->
+<resources>
+    <string name="demo_contact">Bob</string>
+    <string name="demo_in_1">Did you get home okay?</string>
+    <string name="demo_out_1">Just got in — it was pouring 🌧️</string>
+    <string name="demo_in_2">Can you send me that photo from earlier?</string>
+    <string name="demo_attach">park.jpg</string>
+    <string name="demo_out_2">Here you go</string>
+    <string name="demo_out_3">I\'ll call you tomorrow</string>
+    <string name="demo_invite_free">Alice</string>
+    <string name="demo_contact2">Clara</string>
+    <string name="demo_grupo_nombre">Weekend plan</string>
+    <string name="demo_grupo_in_1">What time are we meeting?</string>
+    <string name="demo_grupo_out_1">10:00 at the north entrance</string>
+    <string name="demo_grupo_in_2">Perfect, I\'ll bring the map 🗺️</string>
+    <string name="demo_canal_nombre">Announcements</string>
+    <string name="demo_canal_desc">News from the club, signed by this channel.</string>
+    <string name="demo_canal_p1">Welcome! Posts here are signed and can\'t be silently rewritten.</string>
+    <string name="demo_canal_p2">Saturday\'s route is confirmed: 10:00, north entrance.</string>
+    <string name="demo_canal_p3">Bring water — the forecast says sun ☀️</string>
+    <string name="demo_susc_nombre">Weather alerts</string>
+    <string name="demo_susc_desc">Forecasts for the area, twice a day.</string>
+    <string name="demo_susc_p1">Clear skies expected all weekend.</string>
+    <string name="demo_susc_p2">Heads-up: strong wind on Sunday afternoon.</string>
+    <string name="demo_susc_p3">Rain returning on Monday.</string>
+    <string name="demo_mi_estado">Out on the trail this weekend 🥾</string>
+    <string name="demo_contact3">Bruno</string>
+    <string name="demo_bruno_in_1">Can you send me your share of dinner?</string>
+    <string name="demo_bruno_in_2">Got it! Here is the coffee money back ☕</string>
+    <string name="demo_clara_in_1">Can you send me a voice note with the directions?</string>
+    <string name="demo_clara_out_1">Recording it now 🎙️</string>
+    <string name="demo_agenda_atrasada">Return the library book</string>
+    <string name="demo_agenda_pastilla">Pill</string>
+    <string name="demo_agenda_dentista">Dentist</string>
+    <string name="demo_agenda_informe">Hand in the report</string>
+    <string name="demo_agenda_cena">Dinner with Berta</string>
+    <string name="demo_grande_in_1">Can you send me all the photos and videos from the trip?</string>
+    <string name="demo_grande_zip">trip-photos-and-videos.zip</string>
+    <string name="demo_grande_in_2">Here are the maps of all of Europe, to use offline</string>
+    <string name="demo_grande_mapas">europe-maps.mbtiles</string>
+</resources>

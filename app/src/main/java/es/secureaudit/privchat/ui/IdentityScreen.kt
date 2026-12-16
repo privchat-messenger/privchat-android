@@ -154,7 +154,7 @@ fun IdentityScreen(
             Spacer(Modifier.height(8.dp))
 
             // El ID de peer y la huella, cada uno en su tarjeta con su icono,
-            // como estaban en «Mi identidad» (el usuario, 17-11: «antes estaba mejor»).
+            // como estaban en «Mi identidad» (17-11).
             SeccionPerfil(etiquetaPeerId, R.drawable.ic_identidad) {
                 // 32 caracteres hex: a este tamaño entran en una sola línea.
                 Mono(peerId)
