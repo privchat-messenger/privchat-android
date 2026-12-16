@@ -1,0 +1,6 @@
+[submodule "core"]
+	path = core
+	url = ../privchat-core.git
+[submodule "native"]
+	path = native
+	url = ../privchat-native.git

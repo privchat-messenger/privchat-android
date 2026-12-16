@@ -1,0 +1,64 @@
+PrivChat is an encrypted messenger that works without servers.
+
+No account, phone number, email or name: each message is encrypted on your phone and travels over Tor straight to the other person's. Along the way nobody can read it, not even us.
+
+To talk, you give each other one-time invitations (QR code, text or link). There is no directory: nobody can find you without your invitation.
+
+THE ENCRYPTION, WHICH IS WHAT SETS US APART
+
+• Post-quantum from the first message: first contact is PQXDH (X25519 combined with ML-KEM-768, FIPS 203), and every signature is double, Ed25519 and ML-DSA-65 (FIPS 204), and both must verify. Traffic recorded today stays unreadable to a future quantum computer.
+• Post-quantum healing: the Double Ratchet folds a fresh ML-KEM-768 secret into every epoch, inside the padding the packet already carried, without one extra byte. If someone copied your phone's state, the conversation becomes private again after a few messages back and forth, against a quantum computer too.
+• A new key for every message, discarded once used (ChaCha20-Poly1305), with encrypted headers.
+• Sealed sender: not even who is writing to you travels in the clear. The envelope is born from the conversation itself and changes with it: neither a stolen key nor a quantum computer would open past envelopes.
+• The keys others use to start a conversation with you are renewed every week, with one-time keys.
+• Every message is the same size, and decoys go out at random intervals: whoever watches cannot tell whether you are talking.
+• Channels with key rotation: a newcomer cannot read the past.
+• Fingerprint verification, by comparing a code in person.
+• Tor through arti, from the Tor Project itself, with vanguards on the onion service circuits.
+
+ON THE PHONE
+
+• Database encrypted with SQLCipher; its key derived separately and kept in the device keystore.
+• PIN (Argon2id), a panic PIN that wipes everything, and a calculator disguise.
+• Periodic encrypted backups, opened with a 13-word phrase.
+• Images sent without GPS, device model or date; links with a warning and no preview.
+• Screenshot blocking, Tor bridges and secure erase of your identity.
+
+FOR TALKING
+
+• Voice and video calls encrypted over Tor, turned on per chat by both of you.
+• Photo albums, voice notes, video messages, stickers and GIFs, multi-GB files, a PDF scanner, and places shared without location permission.
+• Serverless groups of up to 200; channels where nobody knows who is reading.
+• Stories, My notes with a calendar, reactions, edit and delete for everyone, disappearing messages and search.
+• Monero wallet, off until you create one: receive, send and pay a contact, over Tor to .onion nodes. Your money lives only on your phone.
+
+YOUR WAY
+
+• My profile with a photo, cover and status; a profile for each contact, group and channel.
+• Theme (including black), text size, app and icon color, chat backgrounds and a floating typing bar.
+• Per-chat storage, and broken conversations fix themselves.
+
+WITHOUT INTERNET
+
+• In person, over Wi-Fi or Bluetooth, or in a file on a USB drive.
+• The Mailbox: a computer at home keeps what arrives while you are away, sealed.
+• LoRa mesh: text and voice notes by radio through a Meshtastic or MeshCore node. Off by default.
+
+WHAT IT LEAVES OUT
+
+No analytics, no advertising, no access to your contacts or your location.
+
+BEFORE YOU USE IT
+
+• If the other phone is off, the message waits on yours and is retried: it is not instant like push-based apps, and calls may have pauses.
+• Receiving with the app closed needs a permanent notification; if Android restricts its battery use, set it to "Unrestricted".
+• Your identity lives on this phone; it can be moved to another one, but there is no multi-device support.
+
+That is the price of having no servers.
+
+Also for Windows, Linux, macOS and iPhone, and they all talk to each other.
+
+More at https://privchat.wiki
+
+Project PGP key fingerprint:
+0817 5889 7C0F 9F6B B5B3  D781 5A25 C27F 6202 4CCF

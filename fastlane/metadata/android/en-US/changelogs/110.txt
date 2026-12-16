@@ -1,0 +1,1 @@
+• “Listen to the translation” now uses the official ONNX Runtime library for Android. The voice is still generated on your phone.

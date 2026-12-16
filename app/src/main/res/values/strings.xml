@@ -1775,6 +1775,7 @@ Password: %2$s</string>
     <string name="ajustes_version_copiar">Tap the version to copy it together with your system, to paste it when you ask for help.</string>
     <string name="ajustes_version_copiada">Copied: paste it in your message to support.</string>
     <string name="canal_play">Google Play</string>
+    <string name="canal_fdroid">F-Droid</string>
     <string name="canal_directa">direct download</string>
     <string name="motor_previa_recibiendo">Receiving: %1$s</string>
     <string name="motor_previa_una_vez">One-time photo</string>

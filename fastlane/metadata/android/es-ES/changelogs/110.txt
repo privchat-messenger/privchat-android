@@ -1,0 +1,1 @@
+• «Escuchar la traducción» usa ahora la biblioteca oficial ONNX Runtime para Android. La voz se sigue generando en tu teléfono.

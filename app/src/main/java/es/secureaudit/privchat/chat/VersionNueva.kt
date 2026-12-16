@@ -25,7 +25,8 @@ import org.json.JSONObject
  * la red local: nada distinto del resto del trafico de Tor.
  *
  * Solo en la copia directa ([esCopiaDirecta]): la de Play la actualiza Play y
- * alli ni se comprueba ni se enseña el interruptor de Ajustes.
+ * la de un cliente F-Droid, ese cliente; alli ni se comprueba ni se enseña el
+ * interruptor de Ajustes.
  */
 object VersionNueva {
     private const val TAG = "VersionNueva"
@@ -33,6 +34,29 @@ object VersionNueva {
     const val RUTA = "/descargas/version.json"
     private const val UN_DIA_MS = 24L * 60 * 60 * 1000
     private const val INSTALADOR_PLAY = "com.android.vending"
+
+    /**
+     * Los clientes de repositorios F-Droid: avisan y actualizan ellos. Es el
+     * mismo APK que el de la web, con la misma firma, asi que solo se distingue
+     * por quien lo instalo (docs/diseno-fdroid.md §5, C1).
+     */
+    private val INSTALADORES_FDROID = setOf(
+        "org.fdroid.fdroid",
+        "org.fdroid.fdroid.privileged",
+        "org.fdroid.basic",
+        "com.looker.droidify",
+        "com.machiav3elli.fdroid",
+    )
+
+    /** De donde salio esta copia. */
+    enum class Canal { PLAY, FDROID, DIRECTA }
+
+    /** El canal segun el paquete que instalo la app (null = se instalo a mano). */
+    internal fun canalDe(instalador: String?): Canal = when (instalador) {
+        INSTALADOR_PLAY -> Canal.PLAY
+        in INSTALADORES_FDROID -> Canal.FDROID
+        else -> Canal.DIRECTA
+    }
 
     private val _aviso = MutableStateFlow<Pair<Int, String>?>(null)
 
@@ -43,18 +67,16 @@ object VersionNueva {
     private var copiaDirecta: Boolean? = null
 
     /**
-     * true si esta copia NO vino de Google Play: el instalador no es Play y el
-     * APK no viene partido en splits (Play instala bundles, siempre partidos;
+     * true si esta copia no la actualiza nadie: el instalador no es Play ni un
+     * cliente F-Droid y el APK no viene partido en splits (Play instala bundles, siempre partidos;
      * el APK universal de la web no tiene splits). Las dos señales tienen que
-     * decir «directa»: ante la duda, se calla, que es lo que hace Play.
+     * decir «directa»: ante la duda, se calla.
      */
     fun esCopiaDirecta(context: Context): Boolean {
         copiaDirecta?.let { return it }
         val calculado = runCatching {
-            val pm = context.packageManager
-            val instalador = pm.getInstallSourceInfo(context.packageName).installingPackageName
             val splits = context.applicationInfo.splitSourceDirs
-            instalador != INSTALADOR_PLAY && splits.isNullOrEmpty()
+            canalDe(instalador(context)) == Canal.DIRECTA && splits.isNullOrEmpty()
         }.getOrDefault(false)
         copiaDirecta = calculado
         return calculado
@@ -118,8 +140,10 @@ object VersionNueva {
         return true
     }
 
-    /** Esta copia la instalo Google Play: lo dice la linea de la version de Ajustes → PrivChat (§4.126). */
-    fun versionDePlay(context: Context): Boolean = runCatching {
-        context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName == INSTALADOR_PLAY
-    }.getOrDefault(false)
+    /** El canal de esta copia: lo dice la linea de la version de Ajustes → PrivChat (§4.126). */
+    fun canal(context: Context): Canal =
+        runCatching { canalDe(instalador(context)) }.getOrDefault(Canal.DIRECTA)
+
+    private fun instalador(context: Context): String? =
+        context.packageManager.getInstallSourceInfo(context.packageName).installingPackageName
 }

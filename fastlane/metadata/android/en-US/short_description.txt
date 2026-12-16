@@ -1,0 +1,1 @@
+Encrypted messages and calls over Tor. No servers, no account, no phone number.

@@ -1600,6 +1600,7 @@
     <string name="ajustes_version_copiar">Нажмите на версию, чтобы скопировать её вместе с данными о системе и вставить в обращение в поддержку.</string>
     <string name="ajustes_version_copiada">Скопировано: вставьте это в сообщение в поддержку.</string>
     <string name="canal_play">Google Play</string>
+    <string name="canal_fdroid">F-Droid</string>
     <string name="canal_directa">прямая загрузка</string>
     <string name="motor_previa_recibiendo">Получение: %1$s</string>
     <string name="motor_previa_una_vez">Одноразовое фото</string>

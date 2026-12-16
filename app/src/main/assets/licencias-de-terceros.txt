@@ -2043,7 +2043,7 @@ sherpa-onnx (la voz sintética en el aparato; Android y Linux) 2.0.3 (38016c6e)
     Nativo · Apache-2.0 · Android, PC (Windows, Linux, macOS) · texto #1
 Modelo Supertonic-3 (Supertone; se descarga en el paquete de voz sintética) int8, 2026-05-11
     Nativo · OpenRAIL-M · Android, PC (Windows, Linux, macOS) · texto #408
-ONNX Runtime (en sherpa-onnx) 1.28.2
+ONNX Runtime (en sherpa-onnx) 1.28.2 (en Android, 1.28.0)
     Nativo · MIT · Android, PC (Windows, Linux, macOS) · texto #409
 Componentes de terceros de ONNX Runtime (los de ONNX Runtime 1.28)
     Nativo · varias (ver el texto) · Android, PC (Windows, Linux, macOS) · texto #410
@@ -24112,7 +24112,7 @@ relationships between assertions made in documents, indiscriminate and
 arbitrarily-targeted use).
 
 ------------------------------------------------------------
-#409 — ONNX Runtime (en sherpa-onnx) 1.28.2
+#409 — ONNX Runtime (en sherpa-onnx) 1.28.2 (en Android, 1.28.0)
 ------------------------------------------------------------
 
 MIT License

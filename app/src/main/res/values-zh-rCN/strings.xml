@@ -1552,6 +1552,7 @@
     <string name="ajustes_version_copiar">点按版本号即可连同系统信息一起复制，求助时粘贴即可。</string>
     <string name="ajustes_version_copiada">已复制：请粘贴到发给支持的消息中。</string>
     <string name="canal_play">Google Play</string>
+    <string name="canal_fdroid">F-Droid</string>
     <string name="canal_directa">直接下载</string>
     <string name="motor_previa_recibiendo">正在接收：%1$s</string>
     <string name="motor_previa_una_vez">一次性照片</string>

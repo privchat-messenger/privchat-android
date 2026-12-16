@@ -1761,6 +1761,7 @@ Contraseña: %2$s</string>
     <string name="ajustes_version_copiar">Toca la versión para copiarla junto con tu sistema y pegarla al pedir ayuda.</string>
     <string name="ajustes_version_copiada">Copiado: pégalo en tu mensaje a soporte.</string>
     <string name="canal_play">Google Play</string>
+    <string name="canal_fdroid">F-Droid</string>
     <string name="canal_directa">descarga directa</string>
     <string name="motor_previa_recibiendo">Recibiendo: %1$s</string>
     <string name="motor_previa_una_vez">Foto de un solo uso</string>

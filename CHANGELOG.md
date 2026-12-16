@@ -1,5 +1,9 @@
 # Changelog — PrivChat Messenger for Android
 
+## 2.36.2 — 2026-12-16
+
+- “Listen to the translation” now uses the official ONNX Runtime library for Android. The voice is still generated on your phone.
+
 ## 2.36.1 — 2026-12-12
 
 - Fixed: after reopening the app, it sometimes took very long to come online, or never did, and you received no messages.

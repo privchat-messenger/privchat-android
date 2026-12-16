@@ -1,0 +1,64 @@
+PrivChat es una aplicación de mensajería cifrada que funciona sin servidores.
+
+Sin cuenta, número, correo ni nombre: cada mensaje se cifra en tu teléfono y viaja por Tor directamente al de la otra persona. Por el camino nadie puede leerlo, ni nosotros.
+
+Para hablar os dais invitaciones de un solo uso (QR, texto o enlace). No hay directorio: nadie te encuentra sin tu invitación.
+
+EL CIFRADO, QUE ES LO QUE NOS DISTINGUE
+
+• Poscuántico desde el primer mensaje: el primer contacto es PQXDH (X25519 combinado con ML-KEM-768, FIPS 203), y toda firma es doble, Ed25519 y ML-DSA-65 (FIPS 204), y tienen que valer las dos. Lo que hoy se grabe de la red seguirá ilegible para un futuro ordenador cuántico.
+• Curación poscuántica: el Double Ratchet pliega en cada época un secreto ML-KEM-768 nuevo, dentro del relleno que el paquete ya llevaba, sin un byte más. Si alguien copiara el estado de tu teléfono, la conversación vuelve a ser privada tras unos pocos mensajes, también frente a un ordenador cuántico.
+• Una clave nueva para cada mensaje, desechada al usarla (ChaCha20-Poly1305), con las cabeceras cifradas.
+• Remitente sellado: ni siquiera viaja en claro quién te escribe. El sobre nace de la propia conversación y cambia con ella: ni una clave robada ni un ordenador cuántico abrirían los sobres del pasado.
+• Las claves con las que otros te inician contacto se renuevan cada semana, con claves de un solo uso.
+• Todos los mensajes miden lo mismo, y salen señuelos a intervalos aleatorios: quien vigile no sabe si estáis hablando.
+• Canales con rotación de clave: quien llega nuevo no lee el pasado.
+• Verificación por huella, comparando un código en persona.
+• Tor por arti, del propio Tor Project, con vanguards en los circuitos del servicio onion.
+
+EN EL TELÉFONO
+
+• Base cifrada con SQLCipher; su clave, derivada aparte y guardada en el almacén del dispositivo.
+• PIN (Argon2id), PIN de pánico que lo borra todo y disfraz de calculadora.
+• Copia de seguridad periódica y cifrada; la abre una frase de 13 palabras.
+• Imágenes sin GPS, modelo ni fecha; enlaces con aviso y sin vista previa.
+• Bloqueo de capturas, puentes de Tor y borrado seguro de la identidad.
+
+PARA HABLAR
+
+• Llamadas y videollamadas cifradas por Tor, activadas en cada chat por los dos.
+• Fotos en álbum, notas de voz, videomensajes, pegatinas y GIF, archivos de varios GB, escáner a PDF y lugares sin permiso de ubicación.
+• Grupos de hasta 200 sin servidor; canales en los que nadie sabe quién lee.
+• Historias, Mis notas con agenda, reacciones, editar y eliminar para todos, mensajes efímeros y búsqueda.
+• Monedero de Monero, apagado hasta que crees uno: recibir, enviar y pagar a un contacto, por Tor a nodos .onion. El dinero vive solo en tu teléfono.
+
+A TU MANERA
+
+• Mi perfil con foto, portada y estado; perfil de cada contacto, grupo y canal.
+• Tema (también negro), tamaño de letra, color de la app y del icono, fondos y barra flotante.
+• Almacenamiento por chat, y las conversaciones rotas se arreglan solas.
+
+SIN INTERNET
+
+• En persona, por wifi o Bluetooth, o en un fichero en un pendrive.
+• El Buzón: un ordenador en casa guarda, cerrado, lo que te llega mientras no estás.
+• Malla LoRa: texto y notas de voz por radio con un nodo Meshtastic o MeshCore. Apagada de fábrica.
+
+QUÉ NO LLEVA
+
+Ni analítica, ni publicidad, ni acceso a tu agenda o tu ubicación.
+
+ANTES DE USARLA
+
+• Si el otro teléfono está apagado, el mensaje espera en el tuyo y se reintenta: no es instantáneo como con push, y las llamadas pueden tener pausas.
+• Recibir con la app cerrada requiere una notificación permanente; si Android la limita por batería, ponla «sin restricciones».
+• Tu identidad vive en este teléfono; se puede mudar a otro, pero no hay multidispositivo.
+
+Es el precio de no tener servidores.
+
+También para Windows, Linux, macOS e iPhone, y todas hablan entre sí.
+
+Más información: https://privchat.wiki/es/
+
+Huella de la clave PGP del proyecto:
+0817 5889 7C0F 9F6B B5B3  D781 5A25 C27F 6202 4CCF

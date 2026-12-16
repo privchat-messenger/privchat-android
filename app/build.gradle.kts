@@ -23,8 +23,8 @@ android {
         // implementacion.md §7). Si algo especifico de Android 16 cambia
         // comportamiento en tiempo de ejecucion, no esta descartado.
         targetSdk = 36
-        versionCode = 109
-        versionName = "2.36.1"
+        versionCode = 110
+        versionName = "2.36.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -72,7 +72,21 @@ android {
     packaging {
         jniLibs {
             useLegacyPackaging = true
+            // De onnxruntime solo hace falta el motor, y solo donde hay voz
+            // sintetica (arm64 y x86_64): fuera su puente de Java y los 32 bits.
+            excludes += listOf(
+                "**/libonnxruntime4j_jni.so",
+                "lib/armeabi-v7a/libonnxruntime.so",
+                "lib/x86/libonnxruntime.so",
+            )
         }
+    }
+
+    // Fuera del APK el bloque con la lista de dependencias cifrada para Google:
+    // nadie mas puede leerlo y F-Droid no lo admite (docs/diseno-fdroid.md, C2).
+    // El paquete de Play (AAB) lo sigue llevando.
+    dependenciesInfo {
+        includeInApk = false
     }
 
     buildTypes {
@@ -86,6 +100,9 @@ android {
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             signingConfig = signingConfigs.getByName("release")
+            // Sin el dato de git: cambiaria segun desde donde se construya
+            // (docs/diseno-fdroid.md, C3).
+            vcsInfo.include = false
         }
     }
     compileOptions {
@@ -314,6 +331,7 @@ dependencies {
     // Solo para forzar la resolucion: CameraX arrastra fragment 1.1.0
     // (obsoleta segun Play Console) via appcompat 1.1.0. Ver libs.versions.toml.
     implementation(libs.androidx.fragment)
+    implementation(libs.onnxruntime.android)
     testImplementation(libs.junit)
     // org.json de verdad para los tests JVM. El android.jar de pruebas trae
     // stubs que lanzan al llamarlos, asi que sin esto no se puede probar nada

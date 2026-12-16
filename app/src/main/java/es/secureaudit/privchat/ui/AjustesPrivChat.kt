@@ -130,7 +130,11 @@ private fun PantallaLicencias(onCerrar: () -> Unit) {
 private fun LineaVersion() {
     val context = LocalContext.current
     val canal = stringResource(
-        if (es.secureaudit.privchat.chat.VersionNueva.versionDePlay(context)) R.string.canal_play else R.string.canal_directa,
+        when (es.secureaudit.privchat.chat.VersionNueva.canal(context)) {
+            es.secureaudit.privchat.chat.VersionNueva.Canal.PLAY -> R.string.canal_play
+            es.secureaudit.privchat.chat.VersionNueva.Canal.FDROID -> R.string.canal_fdroid
+            es.secureaudit.privchat.chat.VersionNueva.Canal.DIRECTA -> R.string.canal_directa
+        },
     )
     val version = "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})"
     val linea = stringResource(R.string.ajustes_version_linea, version, canal)
