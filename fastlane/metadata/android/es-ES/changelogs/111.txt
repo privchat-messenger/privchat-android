@@ -1,0 +1,1 @@
+• Arreglado: la app se cerraba al traer tu identidad desde otro teléfono, al restaurar una copia de seguridad y al borrar la identidad.

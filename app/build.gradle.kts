@@ -23,8 +23,8 @@ android {
         // implementacion.md §7). Si algo especifico de Android 16 cambia
         // comportamiento en tiempo de ejecucion, no esta descartado.
         targetSdk = 36
-        versionCode = 110
-        versionName = "2.36.2"
+        versionCode = 111
+        versionName = "2.36.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }

@@ -1,5 +1,9 @@
 # Changelog — PrivChat Messenger for Android
 
+## 2.36.3 — 2026-12-17
+
+- Fixed: the app closed when you brought your identity from another phone, restored a backup or erased your identity.
+
 ## 2.36.2 — 2026-12-16
 
 - “Listen to the translation” now uses the official ONNX Runtime library for Android. The voice is still generated on your phone.

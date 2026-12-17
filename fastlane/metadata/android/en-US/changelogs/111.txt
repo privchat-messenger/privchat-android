@@ -1,0 +1,1 @@
+• Fixed: the app closed when you brought your identity from another phone, restored a backup or erased your identity.

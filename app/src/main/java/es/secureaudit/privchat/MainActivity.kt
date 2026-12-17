@@ -1011,6 +1011,34 @@ private fun PrivChatRoot(
     }
 }
 
+/**
+ * Lee un dato del material de clave (si hay PIN, si hay PIN de pánico) cada
+ * vez que termina una operación de claves, y **conserva el último valor
+ * mientras hay una en marcha**.
+ *
+ * Fallo 128 (16-12-2026): se releía también al empezar. Al borrar la identidad
+ * o traer una mudanza, la lectura coincidía con la destrucción de `db_key.bin`
+ * y de la clave del Keystore, lanzaba en plena composición y la app moría a
+ * mitad de la operación, sin que la mudanza llegara a entrar. El
+ * `runCatching` cubre el hueco que queda: que la operación empiece justo
+ * después de mirar [enCurso].
+ */
+@Composable
+private fun leerEntreOperacionesDeClaves(
+    enCurso: es.secureaudit.p2pmsg.storage.OperacionDeClaves.EnCurso?,
+    leer: () -> Boolean,
+): Boolean {
+    val ultimo = remember { arrayOfNulls<Boolean>(1) }
+    return remember(enCurso) {
+        if (enCurso == null || ultimo[0] == null) {
+            runCatching(leer)
+                .onSuccess { ultimo[0] = it }
+                .onFailure { Log.w("PrivChatUi", "Material de clave ilegible durante una operación: ${it.javaClass.simpleName}") }
+        }
+        ultimo[0] ?: false
+    }
+}
+
 @Composable
 private fun ReadyApp(
     services: PrivChatServices,
@@ -1118,10 +1146,10 @@ private fun ReadyApp(
     // termina una operacion de claves (fallo 124, §1.7 del diagnostico):
     // nada local que se quede desfasado tras quitar el PIN.
     val clavesEnCurso by services.estadoClaves.collectAsState()
-    val pinEnabled = remember(clavesEnCurso) { services.pinEnabled() }
+    val pinEnabled = leerEntreOperacionesDeClaves(clavesEnCurso) { services.pinEnabled() }
     val settingPinEstado = remember { mutableStateOf(false) }
     var settingPin by settingPinEstado
-    val panicPinEnabled = remember(clavesEnCurso) { services.panicPinEnabled() }
+    val panicPinEnabled = leerEntreOperacionesDeClaves(clavesEnCurso) { services.panicPinEnabled() }
     val settingPanicPinEstado = remember { mutableStateOf(false) }
     var settingPanicPin by settingPanicPinEstado
     val panicPinErrorEstado = remember { mutableStateOf<String?>(null) }
