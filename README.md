@@ -15,6 +15,22 @@ peer-to-peer messaging over Tor, with no accounts.
 
 It is built on top of `privchat-core`.
 
+## Install it
+
+- [Google Play](https://play.google.com/store/apps/details?id=es.secureaudit.privchat)
+- The APK attached to each release, or from <https://privchat.wiki/download>
+- Our own F-Droid repository: `https://privchat.wiki/fdroid/repo`
+
+The APK and the F-Droid repository are signed with the same key. Its SHA-256
+fingerprint, which your F-Droid client shows when you add the repository, is:
+
+```
+D65DE246C962E29F3C857A858576865C61344EEA13D88EBD2953F21B6D33AD0E
+```
+
+Google Play signs its copy with another key, so that one and these two cannot
+update each other.
+
 This snapshot corresponds to **Android 2.36.3 (build 111), desktop 1.28.0, iPhone 1.6.2 (56) and PrivChat Live 1.28.0**.
 
 ## Build it
