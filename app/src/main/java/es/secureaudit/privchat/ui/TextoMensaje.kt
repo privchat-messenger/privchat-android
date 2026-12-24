@@ -9,6 +9,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -349,4 +350,56 @@ fun copiarSensible(context: Context, texto: String) {
         putBoolean(ClipDescription.EXTRA_IS_SENSITIVE, true)
     }
     clipboard.setPrimaryClip(clip)
+}
+
+/** La tarjeta de enlace de una nota, recordada por cuerpo (docs/diseno-diario-notas.md §6). */
+@Composable
+fun tarjetaEnlaceDe(body: String): es.secureaudit.privchat.agenda.TarjetaEnlace? =
+    remember(body) { es.secureaudit.privchat.agenda.TarjetasEnlace.de(body) }
+
+/**
+ * Un enlace guardado en «Mis notas»: el dominio en grande, el título que
+ * vino con él y la nota de la persona. Sin imagen y sin pedir nada a nadie.
+ * Tocarla entrega la URL a [onEnlace], que enseña el aviso de siempre.
+ */
+@Composable
+fun TarjetaEnlaceNota(tarjeta: es.secureaudit.privchat.agenda.TarjetaEnlace, onEnlace: (String) -> Unit) {
+    Column {
+        androidx.compose.material3.Surface(
+            onClick = { onEnlace(tarjeta.url) },
+            shape = androidx.compose.foundation.shape.RoundedCornerShape(12.dp),
+            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.6f),
+        ) {
+            Column(Modifier.padding(horizontal = 12.dp, vertical = 10.dp)) {
+                if (tarjeta.titulo.isNotEmpty()) {
+                    Text(
+                        tarjeta.titulo,
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
+                        maxLines = 3,
+                        overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                    )
+                    Spacer(Modifier.height(4.dp))
+                }
+                Text(
+                    tarjeta.dominio,
+                    style = MaterialTheme.typography.titleMedium,
+                    color = MaterialTheme.colorScheme.primary,
+                    maxLines = 2,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
+                Text(
+                    tarjeta.url,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (tarjeta.nota.isNotEmpty()) {
+            Spacer(Modifier.height(6.dp))
+            Text(tarjeta.nota, style = MaterialTheme.typography.bodyMedium)
+        }
+    }
 }

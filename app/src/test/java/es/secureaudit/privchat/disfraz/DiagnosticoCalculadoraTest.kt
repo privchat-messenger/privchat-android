@@ -9,8 +9,8 @@ import org.junit.Test
 
 /**
  * Diagnóstico de la incidencia 2 del anexo de la 2.24.0
- * (docs/prompt-anexo-fluidez-y-calculadora.md, «la calculadora no se
- * activa», lectura B; docs/diagnostico-fluidez-calculadora.md). Pruebas
+ * («la calculadora no se activa», lectura B;
+ * docs/diagnostico-fluidez-calculadora.md). Pruebas
  * **de medida**: dicen qué hace hoy la puerta con el uso real de una
  * calculadora y qué debería hacer. Las que describen lo que DEBE pasar y
  * hoy salen rojas lo dicen en su nombre y en su comentario; no se tocan

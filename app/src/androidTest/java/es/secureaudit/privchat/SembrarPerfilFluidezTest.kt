@@ -29,7 +29,7 @@ import java.io.File
 import java.util.Calendar
 
 /**
- * DIAGNÓSTICO de fluidez (docs/prompt-anexo-fluidez-y-calculadora.md,
+ * DIAGNÓSTICO de fluidez (docs/diagnostico-fluidez-calculadora.md,
  * incidencias 3 y 4). No prueba nada: **siembra un perfil realista** en el
  * almacén de la app instalada —unos 50 chats, grupos, canales, pestañas
  * personalizadas y «Mis notas» con agenda y adjuntos— para medir después,

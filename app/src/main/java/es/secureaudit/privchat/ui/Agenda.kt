@@ -98,7 +98,9 @@ internal object FormatoAgenda {
     private fun Fecha.aLocalDate(): LocalDate = LocalDate.of(anio, mes, dia)
 
     fun hora(context: Context, minutos: Int): String {
-        val patron = if (DateFormat.is24HourFormat(context)) "HH:mm" else "h:mm a"
+        // El reloj de Ajustes → Apariencia; «el del sistema» es lo que diga el teléfono.
+        es.secureaudit.p2pmsg.comun.FormatoDeHora.sistemaDoce = !DateFormat.is24HourFormat(context)
+        val patron = es.secureaudit.p2pmsg.comun.FormatoDeHora.patron()
         return LocalTime.of(minutos / 60, minutos % 60).format(DateTimeFormatter.ofPattern(patron, region))
     }
 
@@ -111,6 +113,12 @@ internal object FormatoAgenda {
     fun diaLargo(f: Fecha): String = conEsqueleto(f, "EEEEdMMMM")
 
     fun mes(f: Fecha): String = conEsqueleto(f, "LLLLyyyy").replaceFirstChar { it.titlecase(region) }
+
+    /** Solo el nombre del mes, para el calendario del año del diario, que ya dice el año arriba. */
+    fun mesSolo(f: Fecha): String = conEsqueleto(f, "LLLL").replaceFirstChar { it.titlecase(region) }
+
+    /** El nombre corto de un mes (1..12), para rotular el mapa de actividad del diario. */
+    fun mesCorto(mes: Int): String = java.time.Month.of(mes).getDisplayName(TextStyle.SHORT_STANDALONE, region).replaceFirstChar { it.titlecase(region) }
 
     /** 1 = lunes … 7 = domingo. */
     fun primerDiaDeLaSemana(): Int = WeekFields.of(region).firstDayOfWeek.value
@@ -346,7 +354,7 @@ internal fun RejillaMes(
 @Composable
 internal fun SelectorHora(minutos: Int, onMinutos: (Int) -> Unit) {
     val context = LocalContext.current
-    val de24 = DateFormat.is24HourFormat(context)
+    val de24 = !es.secureaudit.p2pmsg.comun.FormatoDeHora.doce
     val hora = minutos / 60
     val minuto = minutos % 60
     Column {
@@ -808,6 +816,14 @@ class AgendaDeNotas(
     val onEtiqueta: (etiqueta: Int, nombre: String) -> Unit,
     /** «Vaciar Mis notas»: solo las notas, o todo con la agenda (§10.1). */
     val onVaciar: (conservarAgenda: Boolean) -> Unit,
+    /** El diario (docs/diseno-diario-notas.md): va aqui para que `ChatScreen` no gane otro parametro. */
+    val diario: DiarioDeNotas,
+    /** Tocar la foto o el nombre de Mis notas abre «Mi perfil», como en un chat abre el del contacto. */
+    val onMiPerfil: () -> Unit,
+    /** Los cuadernos (docs/diseno-diario-notas.md §8.2): poner una nota en uno (1..4) o sacarla (0). */
+    val onCuaderno: (msgId: String, etiqueta: Int) -> Unit = { _, _ -> },
+    /** El cuaderno que la pantalla tiene abierto (su filtro): lo que se escriba entra en él. 0 = ninguno. */
+    val onCuadernoAbierto: (Int) -> Unit = {},
 )
 
 /**
@@ -850,6 +866,9 @@ fun agendaDeNotas(
     /** Como se hace algo fuera del hilo de la interfaz: lo sabe la actividad. */
     enFondo: (() -> Unit) -> Unit,
     onAbrirChat: (String) -> Unit,
+    onMiPerfil: () -> Unit = {},
+    /** Para llevar a «Exportar para leer» lo ya transcrito de las notas de voz. */
+    traduccion: es.secureaudit.p2pmsg.traduccion.ServicioTraduccion? = null,
 ): AgendaDeNotas = AgendaDeNotas(
     acciones = AccionesAgenda(
         onNueva = { texto, datos -> enFondo { engine.guardarNotaConFecha(texto, datos) } },
@@ -875,11 +894,33 @@ fun agendaDeNotas(
     onCasilla = { id, linea -> enFondo { engine.alternarCasilla(id, linea) } },
     onEtiqueta = { etiqueta, nombre -> enFondo { engine.setEtiquetaAgenda(etiqueta, nombre) } },
     onVaciar = { conservar -> enFondo { engine.clearConversation(contact.peerId, conservar) } },
+    diario = diarioDeNotas(engine, state, contact, enFondo, traduccion),
+    onMiPerfil = onMiPerfil,
+    onCuaderno = { id, etiqueta -> enFondo { engine.ponerCuaderno(id, etiqueta) } },
+    onCuadernoAbierto = { engine.cuadernoAbierto = it },
 )
 
 /** La pestaña de Mis notas que se uso la ultima vez (§8.2). Solo en memoria: no dice nada a nadie. */
 internal object UltimaPestana {
     var agenda: Boolean = false
+    var diario: Boolean = false
+
+    /** El mes que el calendario del año del diario pide abrir en la agenda; se consume al pintarla. */
+    var mesDeAgenda: Fecha? = null
+
+    /**
+     * El dia que se esta mirando, compartido por el diario y la vista de mes
+     * de la agenda: al cambiar de pestaña se sigue en el mismo dia.
+     */
+    var dia: Fecha? = null
+        set(valor) {
+            field = valor
+            puestoEl = FormatoAgenda.hoy()
+        }
+    private var puestoEl: Fecha? = null
+
+    /** El dia elegido, si se eligio hoy: al dia siguiente se vuelve a empezar por hoy. */
+    fun diaVigente(): Fecha? = dia.takeIf { puestoEl == FormatoAgenda.hoy() }
 }
 
 private enum class Filtro { TODO, CITAS, TAREAS, HECHAS }
@@ -913,11 +954,13 @@ internal fun PantallaAgenda(
     modifier: Modifier = Modifier,
 ) {
     val ahoraS = rememberAhoraSegundos().toLong()
-    var enMes by remember { mutableStateOf(false) }
+    val mesPedido = remember { UltimaPestana.mesDeAgenda.also { UltimaPestana.mesDeAgenda = null } }
+    var enMes by remember { mutableStateOf(mesPedido != null) }
     var filtro by remember { mutableStateOf(Filtro.TODO) }
     var etiquetaFiltro by remember { mutableStateOf(0) }
-    var mes by remember { mutableStateOf(FormatoAgenda.hoy().let { Fecha(it.anio, it.mes, 1) }) }
-    var diaElegido by remember { mutableStateOf(FormatoAgenda.hoy()) }
+    val diaDeEntrada = remember { mesPedido ?: UltimaPestana.diaVigente() ?: FormatoAgenda.hoy() }
+    var mes by remember { mutableStateOf(Fecha(diaDeEntrada.anio, diaDeEntrada.mes, 1)) }
+    var diaElegido by remember { mutableStateOf(diaDeEntrada) }
     var creando by remember { mutableStateOf<Fecha?>(null) }
     var editando by remember { mutableStateOf<VistaAgenda.Fila?>(null) }
     var borrando by remember { mutableStateOf<VistaAgenda.Fila?>(null) }
@@ -983,7 +1026,7 @@ internal fun PantallaAgenda(
                 }.filter { pasa(it) }
                 LazyColumn(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 88.dp)) {
                     item {
-                        RejillaMes(mes = mes, onMes = { mes = it }, elegido = diaElegido, onDia = { diaElegido = it }, marcas = marcas)
+                        RejillaMes(mes = mes, onMes = { mes = it }, elegido = diaElegido, onDia = { diaElegido = it; UltimaPestana.dia = it }, marcas = marcas)
                         CabeceraDeSeccion(FormatoAgenda.diaLargo(diaElegido))
                     }
                     if (delDia.isEmpty()) item { VacioDeAgenda(stringResource(R.string.agenda_dia_vacio)) }

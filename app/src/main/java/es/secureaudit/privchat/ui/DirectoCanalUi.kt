@@ -142,7 +142,7 @@ internal fun textoDeListaDeCanal(posts: List<es.secureaudit.privchat.chat.PostUi
     return stringResource(R.string.directo_canal_tarjeta_terminado)
 }
 
-private fun fechaDeDirecto(ms: Long): String = SimpleDateFormat("d MMM HH:mm", Locale.getDefault()).format(Date(ms))
+private fun fechaDeDirecto(ms: Long): String = SimpleDateFormat(es.secureaudit.p2pmsg.comun.FormatoDeHora.en("d MMM HH:mm"), Locale.getDefault()).format(Date(ms))
 
 /**
  * La tarjeta de un directo en el muro del canal: una por directo (el registro

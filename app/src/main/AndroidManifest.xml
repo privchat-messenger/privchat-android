@@ -143,6 +143,36 @@
             </intent-filter>
         </activity>
 
+        <!--
+            «Guardar desde otras apps» (fase 2 del diario, docs/diseno-diario-notas.md
+            §5.2): PrivChat como destino de la hoja de compartir, y solo hacia
+            «Mis notas». DESHABILITADA de fábrica: la enciende el interruptor
+            de los ajustes del diario (GuardarDesdeOtras.aplicar) y se apaga
+            sola con el disfraz. Ningún permiso nuevo y ningún acceso directo
+            de compartir publicado.
+        -->
+        <activity
+            android:name=".GuardarEnNotas"
+            android:exported="true"
+            android:enabled="false"
+            android:label="@string/guardar_notas_titulo"
+            android:theme="@style/Theme.PrivChat.Hoja"
+            android:excludeFromRecents="true"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.SEND" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="*/*" />
+            </intent-filter>
+        </activity>
+
         <activity-alias
             android:name=".MainActivity"
             android:targetActivity=".ActividadPrincipal"

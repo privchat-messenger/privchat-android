@@ -79,7 +79,7 @@ internal fun TranscripcionNota(
                 color = discreto,
                 modifier = Modifier.padding(top = 2.dp),
             )
-            if (origen != null) {
+            if (origen != null && !estado.soloVoz) {
                 ChipTraduccion(estado, mensaje, IndiceTraduccion.TIPO_VOZ, hecha.texto, remitente, origenSabido = origen)
             }
             // F3: con la nota ya traducida, oírla en mi idioma con una voz sintética.

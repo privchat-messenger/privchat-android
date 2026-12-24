@@ -306,14 +306,58 @@ fun ChatScreen(
     // la foto de la cámara, el vídeo y el PDF vuelven aquí desde otra.
     val optimistas = remember(contact.peerId) { EnviosProvisionales.de(contact.peerId) }
     val guardados = messages
-    @Suppress("NAME_SHADOWING")
-    val messages: List<MessageUi> = remember(guardados, optimistas.toList()) { fusionarOptimistas(guardados, optimistas) }
+    // Todas, con las provisionales. Lo que la lista pinta es [messages], mas abajo: estas, o solo las de un dia del diario.
+    val todas: List<MessageUi> = remember(guardados, optimistas.toList()) { fusionarOptimistas(guardados, optimistas) }
     val idsGuardados = remember(guardados) { guardados.mapTo(HashSet()) { it.id } }
     LaunchedEffect(guardados) {
         if (optimistas.isNotEmpty()) EnviosProvisionales.confirmadas(contact.peerId, idsGuardados)
     }
     /** Mis notas: la pestaña Agenda en vez del chat. La ultima que se uso. */
     var enAgenda by remember(contact.peerId) { mutableStateOf(agenda != null && UltimaPestana.agenda) }
+    // El diario de Mis notas (docs/diseno-diario-notas.md §3.1): la pestaña de en medio.
+    var enDiario by remember(contact.peerId) { mutableStateOf(agenda != null && !UltimaPestana.agenda && UltimaPestana.diario) }
+    val estadoDiario = rememberEstadoDiario()
+    val irAPestana: (Int) -> Unit = { p ->
+        if (p == 1 && !enDiario) estadoDiario.alEntrar()
+        enDiario = p == 1
+        enAgenda = p == 2
+        UltimaPestana.diario = p == 1
+        UltimaPestana.agenda = p == 2
+    }
+    /**
+     * La pagina del dia del diario (§3.2) es esta misma lista con las mismas
+     * burbujas y la misma caja de escribir, pero solo con lo guardado ese dia.
+     * null = no se esta en ella. [todas] es la lista entera, para la agenda,
+     * el año y el mapa de actividad.
+     */
+    val diaDelDiario: es.secureaudit.privchat.agenda.Fecha? = if (agenda != null && enDiario && estadoDiario.vista == 0) estadoDiario.dia else null
+    // Los cuadernos (docs/diseno-diario-notas.md §8.2): el filtro de Notas y de
+    // la página del día. 0 = todas. Lo que se escribe con uno abierto entra en él.
+    var cuaderno by remember(contact.peerId) { mutableStateOf(0) }
+    var encuadernando by remember(contact.peerId) { mutableStateOf<MessageUi?>(null) }
+    val cuadernos = remember(contact.peerId) { if (agenda != null) CuadernosDeNotas() else null }
+    cuadernos?.let { c ->
+        androidx.compose.runtime.SideEffect {
+            c.nombres = agenda?.etiquetas.orEmpty()
+            c.alElegir = { encuadernando = it }
+        }
+    }
+    val hayCuadernos = agenda != null && (cuaderno != 0 || todas.any { it.etiqueta != 0 })
+    val cuadernoVisto = if (agenda != null && !enAgenda && (!enDiario || estadoDiario.vista == 0)) cuaderno else 0
+    if (agenda != null) {
+        androidx.compose.runtime.DisposableEffect(contact.peerId, cuadernoVisto) {
+            agenda.onCuadernoAbierto(cuadernoVisto)
+            onDispose { agenda.onCuadernoAbierto(0) }
+        }
+    }
+    @Suppress("NAME_SHADOWING")
+    val messages: List<MessageUi> = remember(todas, diaDelDiario, agenda?.diario?.dias, cuadernoVisto) {
+        val base = if (diaDelDiario == null) todas else notasDelDia(todas, diaDelDiario, agenda?.diario?.dias?.get(diaDelDiario)?.respuesta)
+        if (cuadernoVisto == 0) base else base.filter { it.etiqueta == cuadernoVisto }
+    }
+    /** Una nota tocada en el diario: se va a su burbuja en la pestaña Notas en cuanto la lista vuelve a estar entera. */
+    var saltoPendiente by remember { mutableStateOf<String?>(null) }
+    val ultimoDiaPintado = remember { arrayOfNulls<es.secureaudit.privchat.agenda.Fecha>(1) }
     /** La hoja de fecha: sobre el borrador (nota nueva) o sobre una nota que ya existe. */
     var fechandoBorrador by remember { mutableStateOf(false) }
     var fechando by remember { mutableStateOf<MessageUi?>(null) }
@@ -378,14 +422,17 @@ fun ChatScreen(
     val listState = rememberLazyListState()
     val scope = rememberCoroutineScope()
     // Traduccion (docs/diseno-traduccion-chats.md §7): lo ya traducido de este
-    // chat y «Traducir siempre». En Mis notas no hay nada que traducir. El
-    // nombre del contacto no se traduce (§8.3: «Rosa» no sale «Pink»).
+    // chat y «Traducir siempre». En Mis notas no hay nada que traducir, pero
+    // las notas de voz se pueden transcribir, al pulsar, para buscarlas
+    // (docs/diseno-diario-notas.md §8.1). El nombre del contacto no se
+    // traduce (§8.3: «Rosa» no sale «Pink»).
     val estadoTraduccion = rememberEstadoTraduccion(
-        traduccion.takeIf { !contact.esPropio },
+        traduccion,
         contact.peerId,
         remember(contact.name) { listOf(contact.name) },
         // Un mensaje suyo editado pierde su traduccion: se vuelve a leer lo guardado.
         version = remember(messages) { messages.sumOf { if (it.editado && !it.outgoing) it.body.hashCode() else 0 } },
+        soloVoz = contact.esPropio,
     )
     AnfitrionTraduccion(estadoTraduccion)
 
@@ -534,12 +581,14 @@ fun ChatScreen(
     // El cuerpo de un adjunto es su nombre, asi que tambien se busca en el.
     // O106 (15-11): sin mayúsculas ni tildes, y también en pies de foto y
     // nombres de archivo (BusquedaTexto).
-    val coincidencias = remember(messages, consulta) {
+    // En Mis notas, lo transcrito de las notas de voz también se busca (docs/diseno-diario-notas.md §8.1).
+    val vozDeNotas = estadoTraduccion?.takeIf { contact.esPropio }?.transcritas
+    val coincidencias = remember(messages, consulta, vozDeNotas?.size) {
         if (consulta.isBlank()) {
             emptyList()
         } else {
             messages.withIndex()
-                .filter { BusquedaTexto.mensajeCoincide(it.value, consulta) }
+                .filter { BusquedaTexto.mensajeCoincide(it.value, consulta) || BusquedaTexto.coincide(vozDeNotas?.get(it.value.id)?.texto, consulta) }
                 .map { it.index }
         }
     }
@@ -588,11 +637,24 @@ fun ChatScreen(
         onDispose { reproductor.liberar() }
     }
 
-    LaunchedEffect(messages.size) {
+    LaunchedEffect(messages.size, diaDelDiario) {
+        val cambioDeDia = ultimoDiaPintado[0] != diaDelDiario
+        ultimoDiaPintado[0] = diaDelDiario
         // Lo propio salta al final sin animacion (fallo 114: antes se vaciaba el
         // campo y despues la lista se deslizaba); lo que llega, se desliza.
         if (sinSaltoFinalInicial[0]) {
             sinSaltoFinalInicial[0] = false
+        } else if (cambioDeDia) {
+            // Otra pagina del diario se lee desde arriba; de vuelta en Notas, lo ultimo o la nota que se toco.
+            val pendiente = saltoPendiente
+            if (diaDelDiario != null) {
+                listState.scrollToItem(0)
+            } else if (pendiente != null) {
+                saltoPendiente = null
+                saltarA(messages.indexOfFirst { it.id == pendiente })
+            } else if (messages.isNotEmpty()) {
+                listState.scrollToItem(messages.size - 1)
+            }
         } else if (messages.isNotEmpty()) {
             if (messages.last().outgoing) listState.scrollToItem(messages.size - 1)
             else listState.irA(messages.size - 1, reducidas)
@@ -634,6 +696,8 @@ fun ChatScreen(
         }
     }
 
+    // Los cuadernos, para el menú y el pie de cada burbuja (null fuera de Mis notas).
+    androidx.compose.runtime.CompositionLocalProvider(LocalCuadernos provides cuadernos) {
     Scaffold(
         snackbarHost = { snackbarHostState?.let { SnackbarHost(it) } },
         modifier = Modifier.fillMaxSize().imePadding(),
@@ -723,8 +787,8 @@ fun ChatScreen(
                     // nombre en UNA línea y debajo solo la confianza (1.14.0: lo que
                     // la app sabe de cómo llegó esta persona). Los grupos en común
                     // y la procedencia están en el perfil, que se abre tocando aquí;
-                    // antes partían el nombre en varias líneas. Mis notas no tiene perfil.
-                    val abrirPerfil: (() -> Unit)? = if (contact.esPropio) null else ({ viendoPerfil = true })
+                    // antes partían el nombre en varias líneas. En Mis notas abre «Mi perfil».
+                    val abrirPerfil: (() -> Unit)? = if (contact.esPropio) agenda?.onMiPerfil else ({ viendoPerfil = true })
                     val etiquetaPerfil = stringResource(R.string.perfil_ver)
                     Row(
                         if (abrirPerfil != null) {
@@ -877,9 +941,24 @@ fun ChatScreen(
             }
         },
     ) { innerPadding ->
-        if (agenda != null && enAgenda) {
+        if (agenda != null && enDiario && estadoDiario.vista != 0) {
             Column(Modifier.padding(innerPadding).fillMaxSize()) {
-                PestanasDeNotas(enAgenda = true) { enAgenda = it; UltimaPestana.agenda = it }
+                PestanasDeNotas(pestana = 1, onCambio = irAPestana)
+                BarraDelDiario(estadoDiario, agenda.diario)
+                VistasDelDiario(
+                    estado = estadoDiario,
+                    notas = todas,
+                    sueltos = agenda.sueltos,
+                    diario = agenda.diario,
+                    onMesDeAgenda = { mes ->
+                        UltimaPestana.mesDeAgenda = mes
+                        irAPestana(2)
+                    },
+                )
+            }
+        } else if (agenda != null && enAgenda) {
+            Column(Modifier.padding(innerPadding).fillMaxSize()) {
+                PestanasDeNotas(pestana = 2, onCambio = irAPestana)
                 PantallaAgenda(
                     notas = messages,
                     sueltos = agenda.sueltos,
@@ -913,7 +992,24 @@ fun ChatScreen(
             }
         } else
         Column(Modifier.padding(innerPadding).fillMaxSize()) {
-            if (agenda != null) PestanasDeNotas(enAgenda = false) { enAgenda = it; UltimaPestana.agenda = it }
+            if (agenda != null) {
+                PestanasDeNotas(pestana = if (enDiario) 1 else 0, onCambio = irAPestana)
+                if (enDiario) BarraDelDiario(estadoDiario, agenda.diario)
+                if (hayCuadernos && !enAgenda) FiltroDeCuadernos(cuaderno, agenda.etiquetas) { cuaderno = it }
+                encuadernando?.let { nota ->
+                    DialogoCuaderno(
+                        actual = nota.etiqueta,
+                        nombres = agenda.etiquetas,
+                        onElegir = { e -> agenda.onCuaderno(nota.id, e) },
+                        onDismiss = { encuadernando = null },
+                    )
+                }
+            }
+            // Una nota tocada en la pagina del dia: a su burbuja, en Notas.
+            val irANotaDesdeElDiario: (String) -> Unit = { id ->
+                saltoPendiente = id
+                irAPestana(0)
+            }
             // De dónde salió este contacto (procedencia): desde el 15-11 (O102)
             // está en el perfil, «Cómo os conocisteis» (textoProcedencia): en el
             // chat era otra franja bajo la cabecera.
@@ -1131,7 +1227,13 @@ fun ChatScreen(
                 contentPadding = PaddingValues(16.dp),
             ) {
                 if (messages.isEmpty()) {
-                    item { EmptyConversation(contact.esPropio) }
+                    item {
+                        if (diaDelDiario != null && agenda != null) {
+                            CabeceraDelDia(estadoDiario, todas, agenda.sueltos, agenda.diario, hayNotas = false, onIrA = irANotaDesdeElDiario)
+                        } else {
+                            EmptyConversation(contact.esPropio)
+                        }
+                    }
                 }
                 itemsIndexed(messages, key = { _, m -> m.id }) { indice, message ->
                     // O107: una foto de un álbum la pinta la primera del álbum.
@@ -1144,7 +1246,12 @@ fun ChatScreen(
                     // el corte de «mensajes nuevos» donde lo dejaste. Los dos
                     // van DENTRO del item para no correr los indices.
                     val anterior = messages.getOrNull(indice - 1)
-                    if (anterior == null || diaLocalDe(anterior.createdAt) != diaLocalDe(message.createdAt)) {
+                    if (diaDelDiario != null && agenda != null) {
+                        // La pagina del dia: su cabecera en vez del separador, tambien dentro del item.
+                        if (indice == 0) {
+                            CabeceraDelDia(estadoDiario, todas, agenda.sueltos, agenda.diario, hayNotas = true, onIrA = irANotaDesdeElDiario)
+                        }
+                    } else if (anterior == null || diaLocalDe(anterior.createdAt) != diaLocalDe(message.createdAt)) {
                         SeparadorDia(message.createdAt)
                     }
                     if (indice == primerNoLeido || (papel is Albumes.Papel.Cabeza && primerNoLeido in papel.miembros)) SeparadorNuevos()
@@ -1228,6 +1335,10 @@ fun ChatScreen(
                     }
                     }
                 }
+                // Detras de todo, asi no corre los indices de las burbujas.
+                if (diaDelDiario != null && agenda != null) {
+                    item(key = "diario-recuerdos") { RecuerdosDelDia(estadoDiario, todas, agenda.diario, onIrA = irANotaDesdeElDiario) }
+                }
             }
 
             // Bajar al final: aparece solo cuando te has ido hacia arriba, que
@@ -1253,7 +1364,9 @@ fun ChatScreen(
             }
             }
 
-            if (!contact.bloqueado && !contact.caducado && !contact.pendienteClaves) Composer(
+            // En el diario solo se escribe en la pagina de hoy: el dia de una nota es el dia en que se guardo (§3.2).
+            val paginaPasada = diaDelDiario != null && diaDelDiario != FormatoAgenda.hoy()
+            if (!contact.bloqueado && !contact.caducado && !contact.pendienteClaves && !paginaPasada) Composer(
                 draft = draft,
                 onDraftChange = { draft = it },
                 citando = citando,
@@ -1702,8 +1815,9 @@ fun ChatScreen(
         AlertDialog(
             onDismissRequest = { borrandoMensaje = null },
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            title = { Text(stringResource(R.string.delete_msg_title)) },
-            text = { Text(stringResource(R.string.delete_msg_text)) },
+            title = { Text(stringResource(if (contact.esPropio) R.string.delete_note_title else R.string.delete_msg_title)) },
+            // En Mis notas no hay «otro extremo»: la nota se borra y ya.
+            text = { Text(stringResource(if (contact.esPropio) R.string.delete_note_text else R.string.delete_msg_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     borrandoMensaje = null
@@ -1722,8 +1836,9 @@ fun ChatScreen(
         AlertDialog(
             onDismissRequest = { borrandoSeleccion = false },
             containerColor = MaterialTheme.colorScheme.surfaceContainer,
-            title = { Text(stringResource(R.string.delete_msg_title)) },
-            text = { Text(stringResource(R.string.delete_msg_text)) },
+            title = { Text(stringResource(if (contact.esPropio) R.string.delete_note_title else R.string.delete_msg_title)) },
+            // En Mis notas no hay «otro extremo»: la nota se borra y ya.
+            text = { Text(stringResource(if (contact.esPropio) R.string.delete_note_text else R.string.delete_msg_text)) },
             confirmButton = {
                 TextButton(onClick = {
                     borrandoSeleccion = false
@@ -1948,6 +2063,7 @@ fun ChatScreen(
             },
             dismissButton = { TextButton(onClick = { deleting = false }) { Text(stringResource(R.string.cancel)) } },
         )
+    }
     }
 }
 
@@ -2178,6 +2294,10 @@ private fun MessageBubble(
                             // Una lista con casillas (Mis notas): texto plano
                             // por debajo, casillas por encima.
                             CuerpoConCasillas(message.body) { linea -> onCasilla(message.id, linea) }
+                        } else if (onCasilla != null && busqueda.isBlank() && tarjetaEnlaceDe(message.body) != null) {
+                            // Un enlace guardado en Mis notas (diario, §6): tarjeta
+                            // con el dominio, hecha solo del texto; nada por la red.
+                            TarjetaEnlaceNota(tarjetaEnlaceDe(message.body)!!, onEnlace)
                         } else if (lugarDe(message.body) != null) {
                             // Un mensaje que es solo un lugar (docs/diseno-lugar-en-mapa.md §5.2).
                             TarjetaLugar(lugarDe(message.body)!!)
@@ -2240,7 +2360,8 @@ private fun MessageBubble(
                             cache = cacheMiniaturas,
                         )
                         // «Transcribir» (§9): solo la nota recibida en Ogg Opus, y nunca la de ver una vez.
-                        if (!outgoing && !attachment.unaVez && attachment.name.endsWith(".opus", ignoreCase = true)) {
+                        // En Mis notas (docs/diseno-diario-notas.md §8.1), también las propias: para buscarlas.
+                        if ((!outgoing || traduccion?.soloVoz == true) && !attachment.unaVez && attachment.name.endsWith(".opus", ignoreCase = true)) {
                             TranscripcionNota(traduccion, message.id, remitente = traduccion?.chat) { cargarAdjunto(attachment.id) }
                         }
                     }
@@ -2358,6 +2479,7 @@ private fun MessageBubble(
                     if (message.editado) {
                         Text("  ·  " + stringResource(R.string.editado_marca), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
+                    if (esPropio && message.etiqueta != 0) MarcaDeCuaderno(message.etiqueta, Modifier.padding(start = 8.dp))
                     if (outgoing && !esPropio) {
                         Text(
                             text = "  ·  " + message.state.etiqueta(message.attemptCount, message.programadoPara, message.createdAt, ahoraSegundos),
@@ -2426,6 +2548,21 @@ private fun MessageBubble(
                     leadingIcon = { IconoDecorativo(R.drawable.ic_calendario) },
                     onClick = { menuMensaje = false; onFecha(message) },
                 )
+                // El cuaderno de la nota (docs/diseno-diario-notas.md §8.2).
+                LocalCuadernos.current?.let { cuadernos ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(if (message.etiqueta == 0) R.string.cuaderno_poner else R.string.cuaderno_cambiar)) },
+                        leadingIcon = {
+                            Box(Modifier.size(24.dp), contentAlignment = Alignment.Center) {
+                                Box(
+                                    Modifier.size(12.dp).clip(CircleShape)
+                                        .background(COLORES_ETIQUETA.getOrNull(message.etiqueta - 1) ?: MaterialTheme.colorScheme.onSurfaceVariant),
+                                )
+                            }
+                        },
+                        onClick = { menuMensaje = false; cuadernos.alElegir(message) },
+                    )
+                }
             }
             // Lote B: editar (texto propio) y pedir la lapida a todos (propio).
             if (outgoing && !message.borradoRemoto && message.state != MessageState.PROGRAMADO) {
@@ -2968,23 +3105,24 @@ private fun Banner(text: String, tint: androidx.compose.ui.graphics.Color) {
     }
 }
 
-/** Mis notas: las dos pestañas bajo la cabecera, el chat de siempre y la agenda (§8.2). */
+/** Mis notas: las tres pestañas bajo la cabecera: el chat de siempre, el diario y la agenda. */
 @Composable
-private fun PestanasDeNotas(enAgenda: Boolean, onCambio: (Boolean) -> Unit) {
+private fun PestanasDeNotas(pestana: Int, onCambio: (Int) -> Unit) {
     androidx.compose.material3.TabRow(
-        selectedTabIndex = if (enAgenda) 1 else 0,
+        selectedTabIndex = pestana,
         containerColor = MaterialTheme.colorScheme.surfaceContainer,
     ) {
-        androidx.compose.material3.Tab(
-            selected = !enAgenda,
-            onClick = { onCambio(false) },
-            text = { Text(stringResource(R.string.agenda_pestana_notas)) },
-        )
-        androidx.compose.material3.Tab(
-            selected = enAgenda,
-            onClick = { onCambio(true) },
-            text = { Text(stringResource(R.string.agenda_pestana_agenda)) },
-        )
+        for ((i, texto) in listOf(
+            R.string.agenda_pestana_notas,
+            R.string.diario_pestana,
+            R.string.agenda_pestana_agenda,
+        ).withIndex()) {
+            androidx.compose.material3.Tab(
+                selected = pestana == i,
+                onClick = { onCambio(i) },
+                text = { Text(stringResource(texto)) },
+            )
+        }
     }
 }
 
@@ -3573,7 +3711,7 @@ internal fun MarcasMensaje(message: MessageUi) {
 /** «d MMM HH:mm» de un epoch en segundos, para «programado · …». */
 internal fun formatearMomento(epoch: Double?): String {
     if (epoch == null) return ""
-    return java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.getDefault()).format(java.util.Date((epoch * 1000).toLong()))
+    return java.text.SimpleDateFormat(es.secureaudit.p2pmsg.comun.FormatoDeHora.en("d MMM HH:mm"), java.util.Locale.getDefault()).format(java.util.Date((epoch * 1000).toLong()))
 }
 
 /** Los visores de dentro de la app cargan el adjunto entero en memoria: solo hasta aqui (1.18.0). */

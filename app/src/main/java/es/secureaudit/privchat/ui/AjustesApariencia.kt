@@ -42,6 +42,7 @@ import es.secureaudit.privchat.apariencia.Animaciones
 import es.secureaudit.privchat.apariencia.Apariencia
 import es.secureaudit.privchat.apariencia.ColorBurbuja
 import es.secureaudit.privchat.apariencia.Densidad
+import es.secureaudit.privchat.apariencia.FormatoHora
 import es.secureaudit.privchat.apariencia.FormaBurbuja
 import es.secureaudit.privchat.apariencia.Tema
 import es.secureaudit.privchat.chat.Preferences
@@ -107,6 +108,23 @@ internal fun AjustesApariencia(tema: String, onSetTema: (String) -> Unit) {
             ),
             a.densidad,
         ) { cambiar(a.copy(densidad = it)) }
+    }
+    Spacer(Modifier.height(12.dp))
+
+    // 24 h o a. m./p. m.: medio mundo usa uno y medio el otro (23-12-2026).
+    Card {
+        Text(stringResource(R.string.apariencia_hora), style = MaterialTheme.typography.titleSmall)
+        Spacer(Modifier.height(6.dp))
+        Fichas(
+            listOf(
+                FormatoHora.SISTEMA to R.string.apariencia_hora_sistema,
+                FormatoHora.H24 to R.string.apariencia_hora_24,
+                FormatoHora.H12 to R.string.apariencia_hora_12,
+            ),
+            a.hora,
+        ) { cambiar(a.copy(hora = it)) }
+        Spacer(Modifier.height(6.dp))
+        Explicacion(stringResource(R.string.apariencia_hora_hint))
     }
     Spacer(Modifier.height(12.dp))
 
@@ -247,11 +265,11 @@ internal fun MuestraApariencia() {
                 .padding(14.dp),
             verticalArrangement = Arrangement.spacedBy(a.densidad.separacion.dp),
         ) {
-            BurbujaMuestra(saliente = false, texto = stringResource(R.string.apariencia_muestra_suya), hora = "10:41")
+            BurbujaMuestra(saliente = false, texto = stringResource(R.string.apariencia_muestra_suya), hora = LocalApariencia.current.hora.let { es.secureaudit.p2pmsg.comun.FormatoDeHora.deMinutos(10 * 60 + 41) })
             BurbujaMuestra(
                 saliente = true,
                 texto = stringResource(R.string.apariencia_muestra_mia),
-                hora = "10:42",
+                hora = LocalApariencia.current.hora.let { es.secureaudit.p2pmsg.comun.FormatoDeHora.deMinutos(10 * 60 + 42) },
                 cita = stringResource(R.string.apariencia_muestra_suya),
                 reaccion = "👍",
             )

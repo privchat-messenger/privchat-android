@@ -1,0 +1,7 @@
+• Mis notas: nueva pestaña «Diario», con la página de cada día, el calendario del año y «tal día como hoy».
+• Guarda en Mis notas desde otras apps con «Compartir» (se enciende en los ajustes del Diario).
+• Los enlaces se guardan como tarjeta, sin conectarse a la página.
+• Cuadernos para ordenar las notas, y búsqueda dentro de las notas de voz.
+• «Exportar para leer»: un .zip con tus notas y sus adjuntos.
+• Reloj de 12 o 24 horas en Apariencia.
+• Monedero más ligero.

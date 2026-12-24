@@ -2409,7 +2409,7 @@ private fun horaDeBusqueda(epochSegundos: Double): String {
     val momento = java.time.Instant.ofEpochMilli((epochSegundos * 1000).toLong()).atZone(zona)
     val hoy = java.time.LocalDate.now(zona)
     val patron = when {
-        momento.toLocalDate() == hoy -> "HH:mm"
+        momento.toLocalDate() == hoy -> es.secureaudit.p2pmsg.comun.FormatoDeHora.patron()
         momento.year == hoy.year -> "d MMM"
         else -> "d MMM yyyy"
     }

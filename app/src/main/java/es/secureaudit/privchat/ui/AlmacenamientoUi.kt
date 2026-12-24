@@ -150,7 +150,7 @@ private fun tamanoAlmacen(bytes: Long): String = Attachments.tamanoLegible(bytes
 
 /** Día y hora de un directo, como en su tarjeta del canal. */
 private fun fechaDeDirectoAlmacen(ms: Long?): String =
-    if (ms == null) "" else java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.getDefault()).format(java.util.Date(ms))
+    if (ms == null) "" else java.text.SimpleDateFormat(es.secureaudit.p2pmsg.comun.FormatoDeHora.en("d MMM HH:mm"), java.util.Locale.getDefault()).format(java.util.Date(ms))
 
 /** El nombre del fichero sin carpetas delante. */
 private fun nombreVisibleArchivo(a: ArchivoChat): String = a.nombre.substringAfterLast('/')

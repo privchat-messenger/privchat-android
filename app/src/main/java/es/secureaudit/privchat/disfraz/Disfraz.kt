@@ -98,6 +98,8 @@ object Disfraz {
             .commit()
         puestoUi.value = true
         es.secureaudit.privchat.service.PrivChatService.republicarAviso(context)
+        // Con el disfraz, PrivChat no sale en la hoja de compartir (diario, §5.2).
+        es.secureaudit.privchat.GuardarDesdeOtras.aplicar(context)
     }
 
     /** Quita el disfraz (con el PIN, o al quitar el PIN). La cuenta del retardo se va con él. */
@@ -108,6 +110,8 @@ object Disfraz {
             .commit()
         puestoUi.value = false
         es.secureaudit.privchat.service.PrivChatService.republicarAviso(context)
+        // Sin disfraz, «Guardar desde otras apps» vuelve si estaba encendido.
+        es.secureaudit.privchat.GuardarDesdeOtras.aplicar(context)
     }
 
     /**

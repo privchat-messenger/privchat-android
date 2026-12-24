@@ -38,4 +38,12 @@
     <string name="demo_grande_zip">фото-и-видео-из-поездки.zip</string>
     <string name="demo_grande_in_2">Держи карты всей Европы, чтобы смотреть без сети</string>
     <string name="demo_grande_mapas">карты-европы.mbtiles</string>
+    <string name="demo_diario_1">Утренняя пробежка вдоль реки, 5 км.</string>
+    <string name="demo_diario_2">Обед с Мартой. Весной она переезжает в Лиссабон.</string>
+    <string name="demo_diario_3">Наконец дочитал книгу. Стоила каждой страницы.</string>
+    <string name="demo_diario_p1">Прогулка в парке.</string>
+    <string name="demo_diario_p2">Позвонил родителям.</string>
+    <string name="demo_diario_p3">Приготовил что-то новое.</string>
+    <string name="demo_diario_p4">Дождливый день, читал дома.</string>
+    <string name="demo_diario_anio">Первый снег этой зимой. Поднялись на смотровую площадку.</string>
 </resources>

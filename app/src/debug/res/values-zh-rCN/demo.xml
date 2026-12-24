@@ -38,4 +38,12 @@
     <string name="demo_grande_zip">旅行照片和视频.zip</string>
     <string name="demo_grande_in_2">给你整个欧洲的离线地图</string>
     <string name="demo_grande_mapas">欧洲地图.mbtiles</string>
+    <string name="demo_diario_1">清晨沿河跑步，5 公里。</string>
+    <string name="demo_diario_2">和玛尔塔吃午饭。她春天要搬去里斯本。</string>
+    <string name="demo_diario_3">终于读完了这本书，每一页都值得。</string>
+    <string name="demo_diario_p1">在公园散步。</string>
+    <string name="demo_diario_p2">给父母打了电话。</string>
+    <string name="demo_diario_p3">做了一道新菜。</string>
+    <string name="demo_diario_p4">下雨天，在家看书。</string>
+    <string name="demo_diario_anio">今年冬天的第一场雪。我们上了观景台。</string>
 </resources>

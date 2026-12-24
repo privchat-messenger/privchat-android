@@ -18,6 +18,9 @@ class PrivChatApp : Application() {
         // procesos posibles de la app (interfaz y servicio pasan por este
         // onCreate). Sin esto escribiria a stderr, que en Android no lee nadie.
         Registro.sumidero = SumideroLogcat
+        // El reloj elegido en Ajustes → Apariencia (24 h o a. m./p. m.), también
+        // para el proceso del servicio, que no pinta la interfaz pero sí avisos.
+        runCatching { es.secureaudit.privchat.chat.Preferences.apariencia(this) }
         // Los textos que pinta el motor (2.22.1, §4.125): con los recursos de
         // la app, en su idioma. Se leen en cada llamada, asi que cambiar el
         // idioma de la app los cambia sin reiniciar nada.

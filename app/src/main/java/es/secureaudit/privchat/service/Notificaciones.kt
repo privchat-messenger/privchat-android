@@ -8,6 +8,7 @@ import android.content.Intent
 import androidx.core.app.NotificationCompat
 import es.secureaudit.privchat.ActividadPrincipal
 import es.secureaudit.privchat.R
+import es.secureaudit.privchat.agenda.aLocal
 import es.secureaudit.privchat.chat.Preferences
 
 /**
@@ -161,6 +162,9 @@ object Notificaciones {
             val nombre = nombreDe(a.chatId)
             val cuerpo = when {
                 generico -> null
+                // La pregunta del diario (docs/diseno-diario-notas.md §7.4):
+                // la del dia si el ajuste deja enseñar el texto; nunca lo escrito.
+                a.deDiario -> if (mostrarTexto(context)) preguntaDelDia(context, a.tocaba) else null
                 mostrarTexto(context) && mostrarRemitente(context) && !a.deAgenda ->
                     "${nombre ?: context.getString(R.string.notif_unknown_sender)}: ${a.texto}"
                 mostrarTexto(context) -> a.texto
@@ -178,7 +182,9 @@ object Notificaciones {
                 .apply { cuerpo?.let { setContentText(it) } }
                 .apply {
                     // «Hecho» solo tiene sentido en una entrada de la agenda;
-                    // posponer, en las dos.
+                    // posponer, en las dos. La pregunta del diario no lleva
+                    // botones: se contesta dentro o no se contesta.
+                    if (a.deDiario) return@apply
                     if (a.deAgenda) {
                         addAction(0, context.getString(R.string.aviso_hecho), accion(context, a, AvisosAgenda.ACCION_HECHO, 0))
                     }
@@ -223,6 +229,14 @@ object Notificaciones {
     }
 
     private fun idDe(msgId: String): Int = msgId.hashCode()
+
+    /** La pregunta del diario del dia de [instante] (epoch s), en el idioma de la app. */
+    private fun preguntaDelDia(context: Context, instante: Double): String {
+        val locales = context.resources.configuration.locales
+        val idioma = if (locales.isEmpty) java.util.Locale.getDefault().language else locales[0].language
+        val dia = es.secureaudit.privchat.agenda.ZonasDelSistema.aLocal(instante.toLong()).fecha
+        return es.secureaudit.privchat.diario.Preguntas.delDia(dia, idioma)
+    }
 
     private fun abrirApp(context: Context): PendingIntent = PendingIntent.getActivity(
         context,

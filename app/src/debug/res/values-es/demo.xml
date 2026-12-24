@@ -38,4 +38,12 @@
     <string name="demo_grande_zip">fotos-y-videos-del-viaje.zip</string>
     <string name="demo_grande_in_2">Toma, los mapas de toda Europa para verlos sin conexión</string>
     <string name="demo_grande_mapas">mapas-de-europa.mbtiles</string>
+    <string name="demo_diario_1">Carrera por el río a primera hora, 5 km.</string>
+    <string name="demo_diario_2">Comida con Marta. Se muda a Lisboa en primavera.</string>
+    <string name="demo_diario_3">Por fin terminé el libro. Valió cada página.</string>
+    <string name="demo_diario_p1">Paseo por el parque.</string>
+    <string name="demo_diario_p2">Llamé a mis padres.</string>
+    <string name="demo_diario_p3">Cociné algo nuevo.</string>
+    <string name="demo_diario_p4">Día de lluvia, en casa leyendo.</string>
+    <string name="demo_diario_anio">Primera nevada del invierno. Subimos al mirador.</string>
 </resources>

@@ -211,7 +211,7 @@ internal fun fechaCorta(epochSegundos: Long): String =
     java.text.SimpleDateFormat("d MMM yyyy", java.util.Locale.getDefault()).format(java.util.Date(epochSegundos * 1000))
 
 private fun fechaYHora(epochSegundos: Long): String =
-    java.text.SimpleDateFormat("d MMM yyyy, HH:mm", java.util.Locale.getDefault()).format(java.util.Date(epochSegundos * 1000))
+    java.text.SimpleDateFormat(es.secureaudit.p2pmsg.comun.FormatoDeHora.en("d MMM yyyy, HH:mm"), java.util.Locale.getDefault()).format(java.util.Date(epochSegundos * 1000))
 
 private fun tope(bytes: Long, sinTope: String): String = if (bytes == 0L) sinTope else Attachments.tamanoLegible(bytes)
 

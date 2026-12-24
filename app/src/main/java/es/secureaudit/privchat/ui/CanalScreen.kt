@@ -1267,7 +1267,7 @@ private fun BurbujaCanal(
 }
 
 private fun formatearFechaCanal(epochSegundos: Double): String {
-    val formato = java.text.SimpleDateFormat("d MMM HH:mm", java.util.Locale.getDefault())
+    val formato = java.text.SimpleDateFormat(es.secureaudit.p2pmsg.comun.FormatoDeHora.en("d MMM HH:mm"), java.util.Locale.getDefault())
     return formato.format(java.util.Date((epochSegundos * 1000).toLong()))
 }
 

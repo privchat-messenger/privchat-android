@@ -825,7 +825,7 @@ private fun FilaMiClip(
 }
 
 private fun horaDeMs(ms: Long): String =
-    java.text.SimpleDateFormat("HH:mm", java.util.Locale.getDefault()).format(java.util.Date(ms))
+    java.text.SimpleDateFormat(es.secureaudit.p2pmsg.comun.FormatoDeHora.patron(), java.util.Locale.getDefault()).format(java.util.Date(ms))
 
 /**
  * Los clips provisionales de mis historias (2.24.1, la construcción del fallo

@@ -112,6 +112,20 @@ class DemoReceiver : BroadcastReceiver() {
             }.start()
             return
         }
+        if (intent.getBooleanExtra("diario", false)) {
+            val pendiente = goAsync()
+            Thread {
+                try {
+                    sembrarDiario(context, engine)
+                    Log.i("DemoReceiver", "Diario sembrado")
+                } catch (e: Throwable) {
+                    Log.e("DemoReceiver", "Fallo al sembrar el diario", e)
+                } finally {
+                    pendiente.finish()
+                }
+            }.start()
+            return
+        }
         if (intent.getBooleanExtra("lote2", false)) {
             val pendiente = goAsync()
             Thread {
@@ -323,6 +337,61 @@ class DemoReceiver : BroadcastReceiver() {
      */
     private fun fotoReal(context: Context, nombre: String): ByteArray? =
         context.getExternalFilesDir("capturas")?.let { java.io.File(it, nombre) }?.takeIf { it.isFile }?.readBytes()
+
+    /**
+     * El diario de Mis notas, para la captura de la guía (24-12): tres notas
+     * de hoy, el ánimo de hoy y de los últimos meses, y notas sueltas en días
+     * pasados para que el año y la actividad tengan color. Todo en la base de
+     * este aparato; se puede repetir (quita lo sembrado antes).
+     */
+    private fun sembrarDiario(context: Context, engine: es.secureaudit.privchat.chat.ChatEngine) {
+        val storage = engine.javaClass.getDeclaredField("storage").apply { isAccessible = true }.get(engine) as es.secureaudit.p2pmsg.storage.SecureStorage
+        val yo = engine.peerId
+        val ahora = System.currentTimeMillis() / 1000.0
+        val lejos = ahora + 3650.0 * 24 * 3600
+        fun nota(id: String, texto: String, cuando: Double) {
+            storage.deleteMessageRow(id)
+            storage.enqueueMessage(
+                msgId = id, peerId = yo, direction = "outgoing", ciphertextBlob = ByteArray(0),
+                bucketSize = "TEXT", body = texto, msgType = "text", initialState = "acked",
+            )
+            storage.debugSeedTimes(id, cuando, lejos)
+        }
+        fun fecha(c: java.util.Calendar) =
+            es.secureaudit.privchat.agenda.Fecha(c.get(java.util.Calendar.YEAR), c.get(java.util.Calendar.MONTH) + 1, c.get(java.util.Calendar.DAY_OF_MONTH))
+        engine.diario.setAjustes(engine.diario.ajustes().copy(animo = true, recuerdos = true))
+        val hoy = java.util.Calendar.getInstance()
+        fun aLas(c: java.util.Calendar, h: Int, m: Int): Double {
+            val x = c.clone() as java.util.Calendar
+            x.set(java.util.Calendar.HOUR_OF_DAY, h); x.set(java.util.Calendar.MINUTE, m); x.set(java.util.Calendar.SECOND, 0)
+            return minOf(x.timeInMillis / 1000.0, ahora - 30)
+        }
+        nota("demo-d-hoy1", context.getString(R.string.demo_diario_1), ahora - 3 * 3600 - 420)
+        nota("demo-d-hoy2", context.getString(R.string.demo_diario_2), ahora - 95 * 60)
+        nota("demo-d-hoy3", context.getString(R.string.demo_diario_3), ahora - 12 * 60)
+        engine.diario.setAnimo(fecha(hoy), 4)
+        // Días pasados: un dibujo fijo (no al azar), para que la captura salga igual cada vez.
+        val pasados = listOf(R.string.demo_diario_p1, R.string.demo_diario_p2, R.string.demo_diario_p3, R.string.demo_diario_p4)
+        for (d in 1..330) {
+            val c = hoy.clone() as java.util.Calendar
+            c.add(java.util.Calendar.DAY_OF_MONTH, -d)
+            val semilla = (d * 7919 + 13) % 17
+            val cuantas = when {
+                semilla < 5 -> 0
+                semilla < 11 -> 1
+                semilla < 15 -> 2
+                else -> 4
+            }
+            for (k in 0 until 4) storage.deleteMessageRow("demo-d-$d-$k")
+            for (k in 0 until cuantas) nota("demo-d-$d-$k", context.getString(pasados[(d + k) % pasados.size]), aLas(c, 9 + 3 * k, (d * 7) % 60))
+            engine.diario.setAnimo(fecha(c), if (cuantas == 0) 0 else 2 + (d * 31 + 5) % 4)
+        }
+        // El mismo día de hace un año, para «tal día como hoy».
+        val haceUnAnio = hoy.clone() as java.util.Calendar
+        haceUnAnio.add(java.util.Calendar.YEAR, -1)
+        nota("demo-d-anio", context.getString(R.string.demo_diario_anio), aLas(haceUnAnio, 17, 30))
+        engine.refresh()
+    }
 
     /**
      * Segunda tanda de capturas (18-11), todo solo en la base de este aparato:

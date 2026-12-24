@@ -1081,6 +1081,16 @@ private fun ReadyApp(
     val res = LocalResources.current
     val engine = services.engine
     val state by engine.state.collectAsState()
+    // Al cambiar el reloj en Ajustes → Apariencia (24 h o a. m./p. m.) se rehacen
+    // las horas ya pintadas, que viajan hechas en el estado del motor.
+    val reloj = es.secureaudit.privchat.ui.theme.LocalApariencia.current.hora
+    var relojPintado by remember { mutableStateOf(reloj) }
+    LaunchedEffect(reloj) {
+        if (reloj != relojPintado) {
+            relojPintado = reloj
+            kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { runCatching { engine.refresh() } }
+        }
+    }
     // Pánico y voz (docs/diseno-panico-y-voz.md): un objeto, no lambdas, por el tamaño de este método.
     val accionesPanico = remember { es.secureaudit.privchat.ui.AccionesPanico(engine) }
     // Mis notas (1.17.0): el motor deja el nombre vacio; aqui va en el idioma
@@ -1135,6 +1145,8 @@ private fun ReadyApp(
     // atenderlo aquí es atenderlo «al desbloquear». Fuera de aquí: ReadyApp
     // roza el tamaño máximo de un método.
     es.secureaudit.privchat.ui.AtenderEnlaceEntrante(snackbarHostState) { invitacionEscaneada = it; screen = Screen.Contacts }
+    // Lo compartido desde otra app que esperaba al PIN (diario, fase 2).
+    AtenderCompartido(engine)
     // Atras durante un cambio de claves se ignora con una linea (fallo 124, §1.5.c).
     es.secureaudit.privchat.ui.BloqueoAtrasDuranteClaves(snackbarHostState)
     val attachTargetEstado = remember { mutableStateOf<String?>(null) }
@@ -1927,6 +1939,7 @@ private fun ReadyDialogos(c: ReadyCtx) {
             is Screen.GrabarVideo -> Screen.Chat(actual.peerId)
             is Screen.Escaner -> Screen.Chat(actual.peerId)
             is Screen.MisHistorias -> Screen.Identity
+            is Screen.Identity -> volverDeMiPerfil(engine.peerId)
             else -> Screen.Contacts
         }
     }
@@ -2369,7 +2382,7 @@ private fun ReadyIdentidad(c: ReadyCtx) {
             }
         },
         invitacionesSinUsar = c.state.invitations.count { !it.revoked && it.useCount == 0 },
-        onBack = { screen = Screen.Contacts },
+        onBack = { screen = volverDeMiPerfil(engine.peerId) },
     )
 
     qrDePerfil?.let { id ->
@@ -2837,6 +2850,8 @@ private fun ReadyChat(c: ReadyCtx, current: Screen.Chat) {
                     onAbrirChat = { chatId ->
                         screen = if (state.grupo(chatId) != null) Screen.GrupoChat(chatId) else Screen.Chat(chatId)
                     },
+                    onMiPerfil = { perfilDesdeNotas = true; screen = Screen.Identity },
+                    traduccion = services.traduccion,
                 )
             } else {
                 null
@@ -3195,6 +3210,17 @@ private fun android.content.Context.startActivitySafely(intent: android.content.
     runCatching { startActivity(intent) }.isSuccess
 
 /** A donde se vuelve desde la camara segun para que era la foto. */
+/** «Mi perfil» se abrio tocando la cabecera de Mis notas: al volver se vuelve alli, como en un chat. Solo en memoria. */
+private var perfilDesdeNotas = false
+
+private fun volverDeMiPerfil(notas: String): Screen =
+    if (perfilDesdeNotas) {
+        perfilDesdeNotas = false
+        Screen.Chat(notas)
+    } else {
+        Screen.Contacts
+    }
+
 private fun destinoTrasCaptura(captura: Screen.CapturaFoto): Screen = when (captura.proposito) {
     "perfil" -> Screen.Identity
     "grupo" -> Screen.GrupoChat(captura.peerId)

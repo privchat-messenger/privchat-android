@@ -5,6 +5,9 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+/** `-PsinMonedero`: el APK sin el monedero de Monero (implementacion.md §4.197). */
+val sinMonedero = providers.gradleProperty("sinMonedero").isPresent
+
 android {
     namespace = "es.secureaudit.privchat"
     // CameraX 1.6 exige compilar contra API 36+, de ahi compileSdk por encima
@@ -23,10 +26,16 @@ android {
         // implementacion.md §7). Si algo especifico de Android 16 cambia
         // comportamiento en tiempo de ejecucion, no esta descartado.
         targetSdk = 36
-        versionCode = 111
-        versionName = "2.36.3"
+        versionCode = 112
+        versionName = "2.37.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // La variante sin el monedero de Monero (implementacion.md §4.197): solo
+        // con `-PsinMonedero`, para los sitios que pasan el APK por antivirus y
+        // rechazan cualquier aviso (Softonic). No lleva libprivchat_monero.so y
+        // Ajustes no enseña el grupo. Sin la propiedad, todo sale como siempre.
+        buildConfigField("boolean", "MONEDERO", (!sinMonedero).toString())
     }
 
     /**
@@ -79,6 +88,7 @@ android {
                 "lib/armeabi-v7a/libonnxruntime.so",
                 "lib/x86/libonnxruntime.so",
             )
+            if (sinMonedero) excludes += "**/libprivchat_monero.so"
         }
     }
 

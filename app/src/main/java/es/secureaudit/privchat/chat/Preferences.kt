@@ -21,6 +21,7 @@ object Preferences {
     private const val KEY_PARADA_MOTIVO = "servicio_parada_motivo"
     private const val KEY_ARRANQUE = "servicio_arranque"
     private const val KEY_SCREEN_SECURITY = "screen_security_enabled"
+    private const val KEY_GUARDAR_DESDE_OTRAS = "guardar_desde_otras"
     private const val KEY_COVER_TRAFFIC = "cover_traffic_enabled"
     private const val KEY_SONIDO_DENTRO = "sonido_dentro_enabled"
     private const val KEY_RECIBIR_LLAMADAS = "recibir_llamadas"
@@ -178,6 +179,19 @@ object Preferences {
 
     fun setScreenSecurityEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_SCREEN_SECURITY, enabled).apply()
+    }
+
+    /**
+     * «Guardar desde otras apps» (fase 2 del diario, docs/diseno-diario-notas.md
+     * §5.2): si PrivChat sale en la hoja de compartir del teléfono. Por
+     * defecto **no**. Va aquí y no en la base porque el componente se enciende
+     * y se apaga con el almacén cerrado (GuardarDesdeOtras.aplicar).
+     */
+    fun guardarDesdeOtras(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_GUARDAR_DESDE_OTRAS, false)
+
+    fun setGuardarDesdeOtras(context: Context, enabled: Boolean) {
+        prefs(context).edit().putBoolean(KEY_GUARDAR_DESDE_OTRAS, enabled).commit()
     }
 
     /**
@@ -444,6 +458,17 @@ object Preferences {
     fun apariencia(context: Context): es.secureaudit.privchat.apariencia.Apariencia {
         val p = prefs(context)
         return es.secureaudit.privchat.apariencia.Apariencia.de(p.getString(KEY_APARIENCIA, null), p.getString(KEY_TEMA, null))
+            .also { aplicarReloj(context, it) }
+    }
+
+    /**
+     * El reloj de la app (24 h o a. m./p. m.) sale de la apariencia: se le da
+     * al núcleo, que es quien pinta las horas, cada vez que se lee o se guarda.
+     * «El del sistema» es lo que diga el teléfono en ese momento.
+     */
+    private fun aplicarReloj(context: Context, a: es.secureaudit.privchat.apariencia.Apariencia) {
+        es.secureaudit.p2pmsg.comun.FormatoDeHora.sistemaDoce = !android.text.format.DateFormat.is24HourFormat(context)
+        es.secureaudit.p2pmsg.comun.FormatoDeHora.eleccion = a.hora
     }
 
     fun setApariencia(context: Context, apariencia: es.secureaudit.privchat.apariencia.Apariencia) {
@@ -451,6 +476,7 @@ object Preferences {
             .putString(KEY_APARIENCIA, apariencia.texto())
             .putString(KEY_TEMA, apariencia.tema.texto)
             .apply()
+        aplicarReloj(context, apariencia)
     }
 
     // ---- La apariencia tras un borrado (21-11-2026, docs/implementacion.md §4.147) ----

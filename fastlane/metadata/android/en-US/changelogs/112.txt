@@ -1,0 +1,7 @@
+• My notes: new “Journal” tab, with a page for each day, the year calendar and “on this day”.
+• Save to My notes from other apps with “Share” (turn it on in the Journal settings).
+• Links are saved as a card, without connecting to the page.
+• Notebooks to organise notes, and search inside voice notes.
+• “Export to read”: a .zip with your notes and their attachments.
+• 12- or 24-hour clock in Appearance.
+• Lighter wallet.

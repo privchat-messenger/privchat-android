@@ -39,4 +39,12 @@
     <string name="demo_grande_zip">trip-photos-and-videos.zip</string>
     <string name="demo_grande_in_2">Here are the maps of all of Europe, to use offline</string>
     <string name="demo_grande_mapas">europe-maps.mbtiles</string>
+    <string name="demo_diario_1">Morning run by the river, 5 km.</string>
+    <string name="demo_diario_2">Lunch with Marta. She is moving to Lisbon in spring.</string>
+    <string name="demo_diario_3">Finished the book at last. Worth every page.</string>
+    <string name="demo_diario_p1">Walk in the park.</string>
+    <string name="demo_diario_p2">Called my parents.</string>
+    <string name="demo_diario_p3">Cooked something new.</string>
+    <string name="demo_diario_p4">Rainy day, stayed in and read.</string>
+    <string name="demo_diario_anio">First snow of the winter. We went up to the viewpoint.</string>
 </resources>

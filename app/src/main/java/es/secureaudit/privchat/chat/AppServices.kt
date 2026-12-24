@@ -59,6 +59,8 @@ object AppServices {
                 services = null
                 PrivChatServices.factoryReset(context) {
                     if (!conservarApariencia) {
+                        // Como una instalación nueva: fuera de la hoja de compartir.
+                        runCatching { es.secureaudit.privchat.GuardarDesdeOtras.poner(context, false) }
                         runCatching {
                             // Tras el pánico con el disfraz queda una calculadora
                             // sola: conserva su claro u oscuro (Apéndice D.3).

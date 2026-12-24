@@ -120,6 +120,12 @@ internal class EstadoTraduccion(
 
     /** Nombres propios que no se traducen (§8.3): el contacto, los miembros, el canal. */
     var nombres: Collection<String> = emptyList()
+
+    /**
+     * Mis notas (docs/diseno-diario-notas.md §8.1): solo se transcriben las
+     * notas de voz, al pulsar, para poder buscarlas. Ahí no se traduce nada.
+     */
+    var soloVoz: Boolean = false
     var mostrarOriginal by mutableStateOf(true)
     var siempre by mutableStateOf(false)
         private set
@@ -371,6 +377,7 @@ internal fun rememberEstadoTraduccion(
     prefijo: String? = null,
     /** Cambia cuando se edita algún texto ajeno: entonces se vuelve a leer lo guardado (lo editado ya no tiene traducción). */
     version: Any? = null,
+    soloVoz: Boolean = false,
 ): EstadoTraduccion? {
     if (servicio == null || !servicio.disponible) return null
     // El idioma de la app puede cambiar con ella abierta (Ajustes del sistema → idioma de la app).
@@ -381,6 +388,7 @@ internal fun rememberEstadoTraduccion(
     // Cambiar «Leer en» es empezar de cero: lo guardado es por idioma de lectura.
     val estado = remember(servicio, chat, prefijo, ajustes.leerEn) { EstadoTraduccion(servicio, ambito, chat) }
     estado.nombres = nombres
+    estado.soloVoz = soloVoz
     estado.mostrarOriginal = ajustes.mostrarOriginal
     LaunchedEffect(estado, version) { estado.cargar(prefijo) }
     return estado
@@ -869,7 +877,7 @@ internal fun ElementosMenuTraduccion(
 /** «Traducir siempre este chat» (o grupo, o canal), en el ⋮ de la conversación (§7.3). Marcado cuando está puesto. */
 @Composable
 internal fun ElementoMenuTraducirSiempre(estado: EstadoTraduccion?, texto: Int, onCerrar: () -> Unit) {
-    if (estado == null || estado.chat == null) return
+    if (estado == null || estado.chat == null || estado.soloVoz) return
     DropdownMenuItem(
         text = { Text(stringResource(texto)) },
         // Para el lector de pantalla: si está puesto o no (la marca de la derecha es solo dibujo).

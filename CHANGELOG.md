@@ -1,5 +1,15 @@
 # Changelog — PrivChat Messenger for Android
 
+## 2.37.0 — 2026-12-24
+
+- My notes: new “Journal” tab, with a page for each day, the year calendar and “on this day”.
+- Save to My notes from other apps with “Share” (turn it on in the Journal settings).
+- Links are saved as a card, without connecting to the page.
+- Notebooks to organise notes, and search inside voice notes.
+- “Export to read”: a .zip with your notes and their attachments.
+- 12- or 24-hour clock in Appearance.
+- Lighter wallet.
+
 ## 2.36.3 — 2026-12-17
 
 - Fixed: the app closed when you brought your identity from another phone, restored a backup or erased your identity.

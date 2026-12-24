@@ -333,7 +333,11 @@ private fun ListaGruposAjustes(onElegir: (GrupoDeAjustes) -> Unit) {
             .clip(RoundedCornerShape(16.dp))
             .background(MaterialTheme.colorScheme.surfaceContainer),
     ) {
-        GrupoDeAjustes.entries.forEachIndexed { i, g ->
+        // La variante sin monedero (-PsinMonedero, implementacion.md §4.197) no
+        // lleva la biblioteca, así que tampoco enseña su grupo.
+        GrupoDeAjustes.entries
+            .filter { it != GrupoDeAjustes.MONEDERO || es.secureaudit.privchat.BuildConfig.MONEDERO }
+            .forEachIndexed { i, g ->
             if (i > 0) HorizontalDivider(Modifier.padding(start = 56.dp), color = MaterialTheme.colorScheme.outlineVariant)
             Row(
                 Modifier
