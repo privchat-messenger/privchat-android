@@ -730,6 +730,7 @@
     <string name="group_menu_leave">Выйти из группы</string>
     <string name="group_menu_delete">Удалить группу</string>
     <string name="group_delivered">доставлено %1$d/%2$d</string>
+    <string name="group_sin_nadie">не отправлено: в группе никого не было</string>
     <string name="group_expel">Исключить</string>
     <string name="group_expel_confirm">Исключить %1$s? Этот участник перестанет получать сообщения группы. Его копия переписки останется у него.</string>
     <string name="group_leave_confirm">Выйти из группы? Вы перестанете получать её сообщения. Переписка останется на этом устройстве, пока вы её не удалите.</string>

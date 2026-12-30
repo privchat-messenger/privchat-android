@@ -1743,6 +1743,8 @@ private fun BurbujaGrupo(
                         // grupo la entrega es por miembro y por partes.
                         val entrega = mensaje.entrega
                         val etiqueta = when {
+                            // No había nadie más en el grupo al enviarlo: no salió hacia nadie y no saldrá.
+                            mensaje.sinDestinatarios -> stringResource(R.string.group_sin_nadie)
                             entrega == null -> stringResource(R.string.chat_state_queued)
                             entrega.first >= entrega.second ->
                                 stringResource(R.string.chat_state_acked)

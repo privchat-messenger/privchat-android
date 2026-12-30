@@ -1,5 +1,13 @@
 # Changelog — PrivChat Messenger for Android
 
+## 2.37.1 — 2026-12-29
+
+- Fixed: a contact added before the app finished connecting could be left unable to write or call you.
+- An invitation with a damaged address no longer creates a contact: it is rejected.
+- In a group, a message sent when nobody else was in yet says so in its bubble.
+- Security: in a group, nobody can put their message in place of another member’s.
+- Security: limits on what a contact can make you store or process.
+
 ## 2.37.0 — 2026-12-24
 
 - My notes: new “Journal” tab, with a page for each day, the year calendar and “on this day”.

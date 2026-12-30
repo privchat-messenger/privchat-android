@@ -718,6 +718,7 @@
     <string name="group_menu_leave">退出群组</string>
     <string name="group_menu_delete">删除群组</string>
     <string name="group_delivered">已送达 %1$d/%2$d</string>
+    <string name="group_sin_nadie">未发送：当时群里还没有其他人</string>
     <string name="group_expel">移除</string>
     <string name="group_expel_confirm">移除 %1$s？该成员将不再收到群组消息。其设备上的聊天记录仍会保留。</string>
     <string name="group_leave_confirm">退出群组？你将不再收到它的消息。聊天记录会留在本设备，直到你删除它。</string>

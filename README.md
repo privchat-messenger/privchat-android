@@ -31,7 +31,7 @@ D65DE246C962E29F3C857A858576865C61344EEA13D88EBD2953F21B6D33AD0E
 Google Play signs its copy with another key, so that one and these two cannot
 update each other.
 
-This snapshot corresponds to **Android 2.37.0 (build 112), desktop 1.29.0, iPhone 1.7.0 (57) and PrivChat Live 1.29.0**.
+This snapshot corresponds to **Android 2.37.1 (build 113), desktop 1.29.1, iPhone 1.7.1 (58) and PrivChat Live 1.29.1**.
 
 ## Build it
 

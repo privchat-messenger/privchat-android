@@ -915,6 +915,7 @@
     <string name="group_menu_leave">Salir del grupo</string>
     <string name="group_menu_delete">Borrar grupo</string>
     <string name="group_delivered">entregado a %1$d/%2$d</string>
+    <string name="group_sin_nadie">no enviado: no había nadie más</string>
     <string name="group_expel">Expulsar</string>
     <string name="group_expel_confirm">¿Expulsar a %1$s? Dejará de recibir los mensajes del grupo. Conserva su copia de la conversación.</string>
     <string name="group_leave_confirm">¿Salir del grupo? Dejarás de recibir sus mensajes. La conversación se queda en este dispositivo hasta que la borres.</string>

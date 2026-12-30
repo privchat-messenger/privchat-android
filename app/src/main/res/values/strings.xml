@@ -929,6 +929,7 @@
     <string name="group_menu_leave">Leave group</string>
     <string name="group_menu_delete">Delete group</string>
     <string name="group_delivered">delivered to %1$d/%2$d</string>
+    <string name="group_sin_nadie">not sent: no one else in the group</string>
     <string name="group_expel">Remove</string>
     <string name="group_expel_confirm">Remove %1$s? They will stop receiving group messages. They keep their copy of the conversation.</string>
     <string name="group_leave_confirm">Leave the group? You will stop receiving its messages. The conversation stays on this device until you delete it.</string>

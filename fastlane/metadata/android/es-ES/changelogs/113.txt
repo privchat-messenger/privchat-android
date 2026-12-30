@@ -1,0 +1,5 @@
+• Arreglado: un contacto añadido antes de que la app terminara de conectarse podía quedar sin poder escribirte ni llamarte.
+• Una invitación con la dirección estropeada ya no crea un contacto: se rechaza.
+• En un grupo, un mensaje enviado cuando aún no había nadie más lo dice en la burbuja.
+• Seguridad: en un grupo, nadie puede poner su mensaje en el lugar del de otro miembro.
+• Seguridad: límites a lo que un contacto puede hacerte guardar o procesar.
